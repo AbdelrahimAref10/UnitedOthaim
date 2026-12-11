@@ -64,7 +64,8 @@ export const elevator: Sector = {
         en: "Complete replacement and installation of modern elevator systems across multiple university buildings.",
         ar: "استبدال وتركيب كامل لأنظمة المصاعد الحديثة عبر مباني الجامعة المتعددة."
       },
-      image: "assets/images/elevator/proj1.png"
+      image: "assets/images/elevator/proj1.png",
+      group: "previous"
     },
     {
       title: {
@@ -75,7 +76,8 @@ export const elevator: Sector = {
         en: "Installation and commissioning of multiple electric elevators in ministry branch facilities across two major regions.",
         ar: "تركيب وتشغيل عدة مصاعد كهربائية في مرافق فروع الوزارة عبر منطقتين رئيسيتين."
       },
-      image: "assets/images/elevator/proj2.png"
+      image: "assets/images/elevator/proj2.png",
+      group: "previous"
     },
     {
       title: {
@@ -86,7 +88,8 @@ export const elevator: Sector = {
         en: "Major elevator replacement project in critical infrastructure facility, phase one implementation.",
         ar: "مشروع استبدال مصاعد كبير في منشأة البنية التحتية الحرجة، تنفيذ المرحلة الأولى."
       },
-      image: "assets/images/elevator/proj3.png"
+      image: "assets/images/elevator/proj3.png",
+      group: "previous"
     },
     {
       title: {
@@ -97,7 +100,8 @@ export const elevator: Sector = {
         en: "Comprehensive elevator installation project including passenger and service elevators at multiple facility locations.",
         ar: "مشروع تركيب مصاعد شامل يشمل مصاعد ركاب وخدمة في مواقع منشآت متعددة."
       },
-      image: "assets/images/elevator/proj4.jpg"
+      image: "assets/images/elevator/proj4.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -108,7 +112,8 @@ export const elevator: Sector = {
         en: "Modernization project upgrading existing elevators with latest technology and safety features at royal facility.",
         ar: "مشروع تحديث لترقية المصاعد الموجودة بأحدث التقنيات وميزات السلامة في المنشأة الملكية."
       },
-      image: "assets/images/elevator/proj5.png"
+      image: "assets/images/elevator/proj5.png",
+      group: "previous"
     },
     {
       title: {
@@ -119,7 +124,8 @@ export const elevator: Sector = {
         en: "Complete replacement of outdated elevator systems with modern, efficient elevators.",
         ar: "استبدال كامل لأنظمة المصاعد القديمة بمصاعد حديثة وفعالة."
       },
-      image: "assets/images/elevator/proj6.jpg"
+      image: "assets/images/elevator/proj6.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -130,7 +136,8 @@ export const elevator: Sector = {
         en: "Installation of multiple elevators in ministry headquarters building complex.",
         ar: "تركيب عدة مصاعد في مجمع مبنى مقر الوزارة."
       },
-      image: "assets/images/elevator/22.jpg"
+      image: "assets/images/elevator/22.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -141,7 +148,8 @@ export const elevator: Sector = {
         en: "Replacement project for electric elevators at critical military command facility.",
         ar: "مشروع استبدال للمصاعد الكهربائية في منشأة القيادة العسكرية الحرجة."
       },
-      image: "assets/images/elevator/33.jpg"
+      image: "assets/images/elevator/33.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -152,7 +160,8 @@ export const elevator: Sector = {
         en: "Major elevator replacement and installation project at historic government building, phase one completion.",
         ar: "مشروع استبدال وتركيب مصاعد كبير في مبنى حكومي تاريخي، إكمال المرحلة الأولى."
       },
-      image: "assets/images/elevator/proj7.jpg"
+      image: "assets/images/elevator/proj7.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -163,7 +172,8 @@ export const elevator: Sector = {
         en: "Comprehensive maintenance services for elevators across multiple SASO facility locations.",
         ar: "خدمات صيانة شاملة للمصاعد عبر مواقع منشآت SASO المتعددة."
       },
-      image: "assets/images/elevator/proj8.jpg"
+      image: "assets/images/elevator/proj8.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -174,7 +184,8 @@ export const elevator: Sector = {
         en: "Ongoing maintenance and support services for elevators at civil defense headquarters.",
         ar: "خدمات صيانة ودعم مستمرة للمصاعد في مقر الدفاع المدني."
       },
-      image: "assets/images/elevator/proj9.jpg"
+      image: "assets/images/elevator/proj9.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -185,7 +196,8 @@ export const elevator: Sector = {
         en: "Nationwide maintenance and operation services for elevators in public security facilities.",
         ar: "خدمات صيانة وتشغيل على مستوى المملكة للمصاعد في مرافق الأمن العام."
       },
-      image: "assets/images/elevator/proj10.png"
+      image: "assets/images/elevator/proj10.png",
+      group: "previous"
     },
     {
       title: {
@@ -196,7 +208,8 @@ export const elevator: Sector = {
         en: "Complete elevator system replacement and installation at major medical facility.",
         ar: "استبدال وتركيب كامل لنظام المصاعد في منشأة طبية كبرى."
       },
-      image: "assets/images/elevator/proj11.png"
+      image: "assets/images/elevator/proj11.png",
+      group: "previous"
     },
     {
       title: {
@@ -207,7 +220,8 @@ export const elevator: Sector = {
         en: "Large-scale maintenance contract for extensive elevator fleet at major educational institution.",
         ar: "عقد صيانة واسع النطاق لأسطول مصاعد كبير في مؤسسة تعليمية كبرى."
       },
-      image: "assets/images/elevator/proj12.jpg"
+      image: "assets/images/elevator/proj12.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -218,7 +232,8 @@ export const elevator: Sector = {
         en: "Complete elevator installation project including commissioning and testing for research facility.",
         ar: "مشروع تركيب مصاعد كامل يشمل التشغيل والاختبار لمنشأة البحوث."
       },
-      image: "assets/images/elevator/proj13.jpg"
+      image: "assets/images/elevator/proj13.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -229,7 +244,8 @@ export const elevator: Sector = {
         en: "Elevator replacement and installation across multiple buildings at major medical city complex.",
         ar: "استبدال وتركيب المصاعد عبر مباني متعددة في مجمع مدينة طبية كبرى."
       },
-      image: "assets/images/elevator/proj14.png"
+      image: "assets/images/elevator/proj14.png",
+      group: "previous"
     },
     {
       title: {
@@ -240,7 +256,8 @@ export const elevator: Sector = {
         en: "Nationwide elevator installation project across six regions for ministry facilities.",
         ar: "مشروع تركيب مصاعد على مستوى المملكة عبر ست مناطق لمرافق الوزارة."
       },
-      image: "assets/images/elevator/proj15.jpg"
+      image: "assets/images/elevator/proj15.jpg",
+      group: "previous"
     },
     {
       title: {
@@ -251,7 +268,8 @@ export const elevator: Sector = {
         en: "Modern elevator installation for ministry facility in digital city development.",
         ar: "تركيب مصاعد حديثة لمنشأة الوزارة في تطوير المدينة الرقمية."
       },
-      image: "assets/images/elevator/proj16.png"
+      image: "assets/images/elevator/proj16.png",
+      group: "previous"
     },
     {
       title: {
@@ -262,7 +280,8 @@ export const elevator: Sector = {
         en: "Comprehensive elevator project including bridge and housing facilities at major hospital complex.",
         ar: "مشروع مصاعد شامل يشمل مرافق الجسر والسكن في مجمع مستشفى كبرى."
       },
-      image: "assets/images/elevator/proj11.png"
+      image: "assets/images/elevator/proj11.png",
+      group: "current"
     },
     {
       title: {
@@ -273,7 +292,8 @@ export const elevator: Sector = {
         en: "Complete elevator installation and commissioning project at major medical facility.",
         ar: "مشروع تركيب وتشغيل مصاعد كامل في منشأة طبية كبرى."
       },
-      image: "assets/images/elevator/proj14.png"
+      image: "assets/images/elevator/proj14.png",
+      group: "current"
     },
     {
       title: {
@@ -284,7 +304,20 @@ export const elevator: Sector = {
         en: "Comprehensive elevator replacement and installation project for healthcare facilities across the ministry network.",
         ar: "مشروع شامل لاستبدال وتركيب المصاعد لمرافق الرعاية الصحية عبر شبكة الوزارة."
       },
-      image: "assets/images/elevator/proj19.png"
+      image: "assets/images/elevator/proj19.png",
+      group: "current"
+    },
+    {
+      title: {
+        en: "Elevator Maintenance Project at the Armed Forces Hospitals in Taif",
+        ar: "صيانة مصاعد بمستشفيات القوات المسلحة بالطائف"
+      },
+      description: {
+        en: "Ongoing maintenance of the elevators at the Armed Forces Hospitals in Taif.",
+        ar: "صيانة مستمرة لمصاعد مستشفيات القوات المسلحة بالطائف."
+      },
+      image: "assets/images/elevator/proj32.png",
+      group: "current"
     },
     {
       title: {
@@ -295,7 +328,8 @@ export const elevator: Sector = {
         en: "Large-scale maintenance project covering elevator systems across five regions for General Security facilities.",
         ar: "مشروع صيانة واسع النطاق يغطي أنظمة المصاعد عبر خمس مناطق لمرافق الأمن العام."
       },
-      image: "assets/images/elevator/proj21.jpg"
+      image: "assets/images/elevator/proj21.jpg",
+      group: "current"
     },
     {
       title: {
@@ -306,7 +340,8 @@ export const elevator: Sector = {
         en: "Specialized maintenance services for elevator systems at major security forces medical facility.",
         ar: "خدمات صيانة متخصصة لأنظمة المصاعد في منشأة طبية كبرى لقوات الأمن."
       },
-      image: "assets/images/elevator/proj22.png"
+      image: "assets/images/elevator/proj22.png",
+      group: "current"
     },
     {
       title: {
@@ -317,7 +352,8 @@ export const elevator: Sector = {
         en: "Comprehensive maintenance and operation contract for elevator fleet at narcotics control facilities.",
         ar: "عقد صيانة وتشغيل شامل لأسطول المصاعد في مرافق مكافحة المخدرات."
       },
-      image: "assets/images/elevator/proj23.jpg"
+      image: "assets/images/elevator/proj23.jpg",
+      group: "current"
     },
     {
       title: {
@@ -328,7 +364,8 @@ export const elevator: Sector = {
         en: "Multi-city maintenance and operation project for emergency housing elevator systems.",
         ar: "مشروع صيانة وتشغيل متعدد المدن لأنظمة مصاعد السكن الطارئ."
       },
-      image: "assets/images/elevator/proj24.jpg"
+      image: "assets/images/elevator/proj24.jpg",
+      group: "current"
     },
     {
       title: {
@@ -339,7 +376,8 @@ export const elevator: Sector = {
         en: "Nationwide maintenance project covering all Ministry of Justice facilities across the entire kingdom.",
         ar: "مشروع صيانة على مستوى المملكة يغطي جميع مرافق وزارة العدل في جميع أنحاء المملكة."
       },
-      image: "assets/images/elevator/proj25.jpg"
+      image: "assets/images/elevator/proj25.jpg",
+      group: "current"
     },
     {
       title: {
@@ -350,7 +388,8 @@ export const elevator: Sector = {
         en: "Large-scale maintenance contract for extensive elevator fleet across six major cities in endowments facilities.",
         ar: "عقد صيانة واسع النطاق لأسطول مصاعد كبير عبر ست مدن كبرى في مرافق الأوقاف."
       },
-      image: "assets/images/elevator/proj26.jpg"
+      image: "assets/images/elevator/proj26.jpg",
+      group: "current"
     },
     {
       title: {
@@ -361,7 +400,8 @@ export const elevator: Sector = {
         en: "Complete elevator installation and maintenance project at major hospital facility in Jeddah.",
         ar: "مشروع تركيب وصيانة مصاعد كامل في منشأة مستشفى كبرى في جدة."
       },
-      image: "assets/images/elevator/proj27.jpg"
+      image: "assets/images/elevator/proj27.jpg",
+      group: "current"
     },
     {
       title: {
@@ -372,7 +412,8 @@ export const elevator: Sector = {
         en: "Prestigious elevator replacement and installation project at historic palace building in Riyadh city development.",
         ar: "مشروع استبدال وتركيب مصاعد مرموق في مبنى قصر تاريخي في تطوير مدينة الرياض."
       },
-      image: "assets/images/elevator/proj28.jpg"
+      image: "assets/images/elevator/proj28.jpg",
+      group: "current"
     },
     {
       title: {
@@ -383,7 +424,8 @@ export const elevator: Sector = {
         en: "Specialized maintenance services for elevator systems at major armed forces medical facility in Tabuk.",
         ar: "خدمات صيانة متخصصة لأنظمة المصاعد في منشأة طبية كبرى للقوات المسلحة في تبوك."
       },
-      image: "assets/images/elevator/proj29.jpg"
+      image: "assets/images/elevator/proj29.jpg",
+      group: "current"
     },
     {
       title: {
@@ -394,7 +436,8 @@ export const elevator: Sector = {
         en: "Specialized maintenance services for elevator systems at premier cardiac treatment and surgery center.",
         ar: "خدمات صيانة متخصصة لأنظمة المصاعد في مركز رائد لعلاج وجراحة القلب."
       },
-      image: "assets/images/elevator/proj30.jpg"
+      image: "assets/images/elevator/proj30.jpg",
+      group: "current"
     },
     {
       title: {
@@ -405,7 +448,8 @@ export const elevator: Sector = {
         en: "Comprehensive operation and maintenance contract for elevator systems at major educational institution.",
         ar: "عقد تشغيل وصيانة شامل لأنظمة المصاعد في مؤسسة تعليمية كبرى."
       },
-      image: "assets/images/elevator/proj31.jpg"
+      image: "assets/images/elevator/proj31.jpg",
+      group: "current"
     }
   ],
   strengths: [
@@ -453,6 +497,23 @@ export const elevator: Sector = {
         ar: "حلول كاملة من توريد قطع الغيار إلى التركيب والصيانة وخدمات التحديث كلها في مكان واحد."
       }
     }
+  ],
+  stats: [
+    { icon: 'check', value: 3500, suffix: '+', label: { en: 'Installations completed', ar: 'تم التركيب' } },
+    { icon: 'clock', value: 2006, suffix: '', plain: true, label: { en: 'Year established', ar: 'سنة التأسيس' } },
+    { icon: 'award', value: 200, suffix: '+', label: { en: 'Previous projects', ar: 'مشاريع سابقة' } },
+    { icon: 'crane', value: 37, suffix: '+', label: { en: 'Current projects', ar: 'مشاريع حالية' } },
+    { icon: 'gear', value: 5000, suffix: '+', label: { en: 'Under maintenance', ar: 'تحت الصيانة' } },
+  ],
+  partners: [
+    { name: 'KONE', logo: 'assets/images/partners/kone.png' },
+    { name: 'OTIS', logo: 'assets/images/partners/otis.png' },
+    { name: 'Mitsubishi Electric', logo: 'assets/images/partners/mitsubishi-electric.png' },
+    { name: 'Ailan', logo: 'assets/images/partners/ailan.png' },
+  ],
+  projectGroups: [
+    { id: 'previous', label: { en: 'Previous projects', ar: 'مشاريعنا السابقة' } },
+    { id: 'current', label: { en: 'Current projects', ar: 'مشاريعنا الحالية' } },
   ],
   clients: [
     1,

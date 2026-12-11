@@ -19,9 +19,18 @@
           {{ 'actions.contact' | t }}
           <app-icon name="arrow" class="flip" />
         </a>
-        @if (s.projects.length) {
+        @if (s.website) {
+          <a [href]="s.website" target="_blank" rel="noopener" class="btn btn--ghost">
+            <app-icon name="globe" />
+            {{ 'sector.visit' | t }}
+          </a>
+        } @else if (s.projects.length) {
           <a [routerLink]="[]" fragment="projects" class="btn btn--ghost">{{ 'actions.viewProjects' | t }}</a>
         }
+        <a [href]="company.profilePdf | loc" download target="_blank" rel="noopener" class="btn btn--ghost">
+          <app-icon name="download" />
+          {{ 'sector.download' | t }}
+        </a>
       </div>
 
       <ul class="s-facts">
@@ -73,6 +82,22 @@
     </div>
   </section>
 
+  @if (s.stats?.length) {
+    <section class="s-stats" [attr.aria-label]="'sector.stats' | t">
+      <div class="container">
+        <ul class="s-stats__list">
+          @for (st of s.stats!; track st.label.en; let i = $index) {
+            <li class="s-stat" reveal [revealDelay]="i * 90">
+              <span class="s-stat__icon"><app-icon [name]="st.icon" /></span>
+              <strong>@if (st.plain) { {{ st.value | num }} } @else { <span [countUp]="st.value"></span>{{ st.suffix }} }</strong>
+              <span>{{ st.label | loc }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
   <!-- ============ Services ============ -->
   <section id="services" class="section section--alt">
     <div class="container">
@@ -91,8 +116,58 @@
           </li>
         }
       </ul>
+      @if (s.products?.length) {
+        <h3 class="s-sub" reveal>{{ 'sector.products' | t }}</h3>
+        <ul class="s-products">
+          @for (p of s.products!; track p.name; let i = $index) {
+            <li class="s-product card" reveal [revealDelay]="i * 100">
+              <img [src]="p.logo" alt="" loading="lazy" />
+              <span>{{ p.name }}</span>
+            </li>
+          }
+        </ul>
+      }
     </div>
   </section>
+
+  <!-- ============ Units ============ -->
+  @if (s.units?.length) {
+    <section id="units" class="section">
+      <div class="container">
+        <header class="section-head" reveal>
+          <div>
+            <p class="kicker">{{ 'sector.units' | t }}</p>
+            <h2 class="section-title">{{ s.summary | loc }}</h2>
+          </div>
+        </header>
+        @for (u of s.units!; track u.title.en; let i = $index) {
+          <article class="s-unit" [class.s-unit--flip]="i % 2 === 1">
+            @if (u.image) {
+              <div class="s-unit__media photo" reveal="scale"><img [src]="u.image" alt="" loading="lazy" /></div>
+            }
+            <div class="s-unit__body" reveal [revealDelay]="120">
+              <span class="s-unit__num">{{ (i + 1) | num }}</span>
+              <h3>{{ u.title | loc }}</h3>
+              <p class="s-unit__text">{{ u.text | loc }}</p>
+              @if (u.quote) { <blockquote class="s-unit__quote">{{ u.quote | loc }}</blockquote> }
+              @if (u.points?.length) {
+                @if (u.pointsTitle) { <p class="s-unit__points-title">{{ u.pointsTitle | loc }}</p> }
+                <ul class="s-unit__points">
+                  @for (pt of u.points!; track pt.en) { <li><app-icon name="check" />{{ pt | loc }}</li> }
+                </ul>
+              }
+              @if (u.note) {
+                <div class="s-unit__note">
+                  <strong>{{ u.noteTitle | loc }}</strong>
+                  <p>{{ u.note | loc }}</p>
+                </div>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
 
   <!-- ============ Projects ============ -->
   @if (s.projects.length) {
@@ -104,8 +179,20 @@
             <h2 class="section-title">{{ 'sector.projectsCount' | t: { count: (s.projects.length | num) } }}</h2>
           </div>
         </header>
+        @if (s.projectGroups?.length) {
+          <div class="s-tabs" role="group" [attr.aria-label]="'sector.projects' | t">
+            <button type="button" class="s-tab" [class.is-active]="group() === 'all'" [attr.aria-pressed]="group() === 'all'" (click)="setGroup('all')">
+              {{ 'sector.allProjects' | t }} <span>{{ s.projects.length | num }}</span>
+            </button>
+            @for (g of s.projectGroups!; track g.id) {
+              <button type="button" class="s-tab" [class.is-active]="group() === g.id" [attr.aria-pressed]="group() === g.id" (click)="setGroup(g.id)">
+                {{ g.label | loc }} <span>{{ groupCount(g.id) | num }}</span>
+              </button>
+            }
+          </div>
+        }
         <ul class="s-projects" [class.is-logos]="s.projectImageFit === 'contain'">
-          @for (project of projects(); track $index; let i = $index) {
+          @for (project of projects(); track group() + $index; let i = $index) {
             <li class="s-project" [style.--i]="i % 9">
               <button type="button" class="s-project__btn" (click)="open(i)" [attr.aria-label]="('sector.openProject' | t) + ': ' + (project.title | loc)">
                 <div class="s-project__img">
@@ -123,7 +210,7 @@
         @if (hasMoreProjects()) {
           <div class="s-projects__more">
             <button type="button" class="btn btn--outline" (click)="showAll.set(!showAll())" [attr.aria-expanded]="showAll()">
-              {{ showAll() ? ('actions.showFewer' | t) : ('actions.showAllProjects' | t: { count: (s.projects.length | num) }) }}
+              {{ showAll() ? ('actions.showFewer' | t) : ('actions.showAllProjects' | t: { count: (filtered().length | num) }) }}
             </button>
           </div>
         }
@@ -152,6 +239,23 @@
     </div>
   </section>
 
+  <!-- ============ Partners ============ -->
+  @if (s.partners?.length) {
+    <section id="partners" class="section">
+      <div class="container s-partners">
+        <div reveal>
+          <p class="kicker">{{ 'sector.partners' | t }}</p>
+          <h2 class="section-title">{{ 'sector.partnersLead' | t }}</h2>
+        </div>
+        <ul class="s-partners__list">
+          @for (p of s.partners!; track p.name; let i = $index) {
+            <li class="logo-tile s-partner" reveal="scale" [revealDelay]="i * 90"><img [src]="p.logo" [alt]="p.name" loading="lazy" /></li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
   <!-- ============ Clients ============ -->
   @if (clientLogos().length) {
     <section id="sector-clients" class="section section--alt">
@@ -163,8 +267,8 @@
           </div>
         </header>
         <ul class="s-clients">
-          @for (logo of clientLogos(); track logo; let i = $index) {
-            <li class="logo-tile" reveal="fade" [revealDelay]="i * 50"><img [src]="logo" alt="" loading="lazy" /></li>
+          @for (c of clientLogos(); track c.logo; let i = $index) {
+            <li class="logo-tile" reveal="fade" [revealDelay]="i * 50"><img [src]="c.logo" [alt]="c.name" loading="lazy" /></li>
           }
         </ul>
       </div>
@@ -200,7 +304,7 @@
           @for (img of [p.image]; track img) { <img [src]="img" alt="" /> }
         </div>
         <div class="viewer__body">
-          <p class="viewer__count">{{ (viewing()! + 1) | num }} / {{ s.projects.length | num }}</p>
+          <p class="viewer__count">{{ (viewing()! + 1) | num }} / {{ filtered().length | num }}</p>
           <h3>{{ p.title | loc }}</h3>
           <p>{{ p.description | loc }}</p>
           <div class="viewer__nav">

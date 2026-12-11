@@ -119,7 +119,7 @@
   position: absolute;
   inset: 0 0 -2.5rem;
   z-index: -1;
-  background: linear-gradient(to bottom, rgb(11 16 28 / 0.7), rgb(11 16 28 / 0.25) 60%, transparent);
+  background: transparent;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s;

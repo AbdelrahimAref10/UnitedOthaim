@@ -3,22 +3,32 @@ import { Figure, Leader, LocalizedText } from '../core/models/content.model';
 /** Company facts shown in the header, footer and contact section. */
 export const COMPANY = {
   founded: 1994,
-  phone: '0112455555',
-  fax: '0112081199',
+  /** Shown on the page. */
+  phone: '011 245 5555',
+  /** Used in tel: links (international format, works from any phone). */
+  phoneLink: 'tel:+966112455555',
+  fax: '011 208 1199',
   email: 'info@unitedothaim.com',
   address: {
     en: 'Eastern Ring Road, Exit 12, Riyadh, Kingdom of Saudi Arabia',
     ar: 'الطريق الدائري الشرقي، مخرج 12، الرياض، المملكة العربية السعودية',
   } satisfies LocalizedText,
   mapUrl: 'https://maps.google.com/?q=Al+Othaim+United+Company+Riyadh+Eastern+Ring+Road+Exit+12',
-  profilePdf: 'assets/englishprofile.pdf',
+  /** Short national address code, from the company profile. */
+  nationalAddress: 'RFRB6813',
+  /** Company profile PDF. The site offers the one matching the open language. */
+  profilePdf: {
+    en: 'assets/profile/united-othaim-profile-en.pdf',
+    ar: 'assets/profile/united-othaim-profile-ar.pdf',
+  } satisfies LocalizedText,
 };
 
+/** Headline numbers. All come from the company profile (elevator figures from the elevator sector page). */
 export const FIGURES: Figure[] = [
-  { icon: 'clock', value: new Date().getFullYear() - COMPANY.founded, suffix: '', label: { en: 'Years in the Saudi market', ar: 'عامًا في السوق السعودي' } },
-  { icon: 'building', value: 9, suffix: '', label: { en: 'Business sectors', ar: 'قطاعات أعمال' } },
-  { icon: 'crane', value: 500, suffix: '+', label: { en: 'Projects delivered', ar: 'مشروع منفّذ' } },
-  { icon: 'handshake', value: 1000, suffix: '+', label: { en: 'Clients served', ar: 'عميل خدمناه' } },
+  { icon: 'clock', value: new Date().getFullYear() - COMPANY.founded, suffix: '+', label: { en: 'Years since 1994', ar: 'عامًا منذ ١٩٩٤' } },
+  { icon: 'building', value: 4, suffix: '', label: { en: 'Business sectors', ar: 'قطاعات أعمال' } },
+  { icon: 'crane', value: 3500, suffix: '+', label: { en: 'Elevators installed', ar: 'مصعد تم تركيبه' } },
+  { icon: 'gear', value: 5000, suffix: '+', label: { en: 'Elevators under maintenance', ar: 'مصعد تحت الصيانة' } },
 ];
 
 export const LEADERS: Leader[] = [

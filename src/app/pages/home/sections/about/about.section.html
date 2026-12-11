@@ -13,7 +13,6 @@
           <span class="collage__years"><span [countUp]="years"></span><em>+</em></span>
           <span class="collage__badge-text">{{ 'home.about.badge' | t }}</span>
         </div>
-        <span class="collage__dots" aria-hidden="true"></span>
       </div>
 
       <!-- Story -->
@@ -51,7 +50,7 @@
             {{ 'home.about.cta' | t }}
             <app-icon name="arrow" class="flip" />
           </a>
-          <a [href]="company.profilePdf" target="_blank" rel="noopener" class="btn btn--outline">
+          <a [href]="company.profilePdf | loc" download target="_blank" rel="noopener" class="btn btn--outline">
             <app-icon name="download" />
             {{ 'actions.downloadProfile' | t }}
           </a>

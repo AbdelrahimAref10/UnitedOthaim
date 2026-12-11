@@ -8,7 +8,7 @@ import { RevealDirective } from '../../shared/motion/reveal.directive';
 import { CountUpDirective } from '../../shared/motion/count-up.directive';
 import { CtaBand } from '../home/sections/cta/cta.section';
 import { SECTORS, findSector } from '../../data/sectors';
-import { clientLogo } from '../../data/company';
+import { COMPANY, clientLogo } from '../../data/company';
 import { SectorProject } from '../../core/models/content.model';
 
 const PROJECTS_PREVIEW = 9;
@@ -27,6 +27,7 @@ export class SectorPage {
 
   private i18n = inject(I18nService);
   protected sectors = SECTORS;
+  protected company = COMPANY;
   protected serviceIcons = SERVICE_ICONS;
   protected sector = computed(() => findSector(this.id()));
   protected others = computed(() => SECTORS.filter(s => s.id !== this.id()));
@@ -37,28 +38,40 @@ export class SectorPage {
     return [
       { id: 'overview', key: 'sector.overview' },
       { id: 'services', key: 'sector.services' },
+      ...(s?.units?.length ? [{ id: 'units', key: 'sector.units' }] : []),
       ...(s?.projects.length ? [{ id: 'projects', key: 'sector.projects' }] : []),
       { id: 'strengths', key: 'sector.strengths' },
-      ...(s?.clients.length ? [{ id: 'sector-clients', key: 'sector.clients' }] : []),
+      ...(s?.partners?.length ? [{ id: 'partners', key: 'sector.partners' }] : []),
+      ...(this.clientLogos().length ? [{ id: 'sector-clients', key: 'sector.clients' }] : []),
     ];
   });
   protected activeAnchor = signal('overview');
 
   // Projects
   protected showAll = signal(false);
-  protected projects = computed(() => {
+  /** Selected project group tab ('all' when the sector has no groups). */
+  protected group = signal('all');
+  /** Projects in the selected tab. The viewer moves through this list. */
+  protected filtered = computed(() => {
     const all = this.sector()?.projects ?? [];
-    return this.showAll() ? all : all.slice(0, PROJECTS_PREVIEW);
+    const g = this.group();
+    return g === 'all' ? all : all.filter(p => p.group === g);
   });
-  protected hasMoreProjects = computed(() => (this.sector()?.projects.length ?? 0) > PROJECTS_PREVIEW);
-  protected clientLogos = computed(() => (this.sector()?.clients ?? []).map(clientLogo));
+  protected projects = computed(() => (this.showAll() ? this.filtered() : this.filtered().slice(0, PROJECTS_PREVIEW)));
+  protected hasMoreProjects = computed(() => this.filtered().length > PROJECTS_PREVIEW);
+  protected groupCount = (id: string) => (this.sector()?.projects ?? []).filter(p => p.group === id).length;
+  protected clientLogos = computed(() => {
+    const s = this.sector();
+    if (!s) return [];
+    return s.clientImages?.length ? s.clientImages : s.clients.map(n => ({ name: '', logo: clientLogo(n) }));
+  });
 
   // Project viewer (native <dialog>)
   private dialog = viewChild<ElementRef<HTMLDialogElement>>('viewer');
   protected viewing = signal<number | null>(null);
   protected viewed = computed<SectorProject | null>(() => {
     const i = this.viewing();
-    return i === null ? null : this.sector()?.projects[i] ?? null;
+    return i === null ? null : this.filtered()[i] ?? null;
   });
 
   constructor() {
@@ -75,6 +88,7 @@ export class SectorPage {
     effect(() => {
       this.id();
       this.showAll.set(false);
+      this.group.set('all');
       this.activeAnchor.set('overview');
     });
 
@@ -98,6 +112,11 @@ export class SectorPage {
     });
   }
 
+  protected setGroup(id: string): void {
+    this.group.set(id);
+    this.showAll.set(false);
+  }
+
   protected open(index: number): void {
     this.viewing.set(index);
     this.dialog()?.nativeElement.showModal();
@@ -108,7 +127,7 @@ export class SectorPage {
   }
 
   protected step(delta: number): void {
-    const total = this.sector()?.projects.length ?? 0;
+    const total = this.filtered().length;
     this.viewing.update(i => (i === null ? 0 : (i + delta + total) % total));
   }
 

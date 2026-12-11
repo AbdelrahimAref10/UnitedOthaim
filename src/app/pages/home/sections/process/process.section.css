@@ -18,7 +18,7 @@
   background: var(--line-strong);
 }
 .steps::after {
-  background: linear-gradient(90deg, var(--brand-crimson), var(--brand-pink));
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 1.8s var(--ease-out) 0.2s;

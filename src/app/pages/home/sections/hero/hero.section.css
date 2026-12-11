@@ -24,25 +24,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(to right, rgb(20 27 45 / 0.96) 0%, rgb(20 27 45 / 0.78) 42%, rgb(20 27 45 / 0.35) 100%),
-    linear-gradient(to top, rgb(20 27 45 / 0.9), transparent 40%);
-}
-:host-context([dir='rtl']) .hero__media::after {
-  background:
-    linear-gradient(to left, rgb(20 27 45 / 0.96) 0%, rgb(20 27 45 / 0.78) 42%, rgb(20 27 45 / 0.35) 100%),
-    linear-gradient(to top, rgb(20 27 45 / 0.9), transparent 40%);
-}
-.hero__glow {
-  position: absolute;
-  z-index: -1;
-  width: 50rem;
-  height: 50rem;
-  inset-inline-start: -18rem;
-  top: -20rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(179 18 58 / 0.35), transparent 65%);
-  pointer-events: none;
+  background: rgb(20 27 45 / 0.72);
 }
 
 .hero__inner { align-self: center; padding-block: calc(var(--header-h) + clamp(3rem, 8vh, 6rem)) 3rem; }
@@ -105,12 +87,11 @@
   border-top: 1px solid rgb(255 255 255 / 0.14);
   font-weight: 600;
   color: rgb(255 255 255 / 0.85);
-  background: linear-gradient(var(--brand-pink), var(--brand-pink)) top left / 0 2px no-repeat;
-  transition: background-size 0.5s var(--ease-out), color var(--dur);
+  transition: border-color var(--dur), color var(--dur);
 }
-:host-context([dir='rtl']) .hero__sector { padding: 1.4rem 0 1.6rem 1.25rem; background-position: top right; }
+:host-context([dir='rtl']) .hero__sector { padding: 1.4rem 0 1.6rem 1.25rem; }
 .hero__sector + .hero__sector { padding-inline-start: 1.25rem; }
-.hero__sector:hover, .hero__sector:focus-visible { background-size: 100% 2px; color: var(--white); }
+.hero__sector:hover, .hero__sector:focus-visible { border-top-color: var(--brand-pink); color: var(--white); }
 .hero__sector app-icon { color: var(--brand-pink); transition: transform var(--dur) var(--ease-out); }
 .hero__sector:hover app-icon { transform: translateX(4px); }
 :host-context([dir='rtl']) .hero__sector:hover app-icon { transform: scaleX(-1) translateX(4px); }
@@ -120,7 +101,7 @@
 @media (max-width: 860px) {
   .hero__sectors { grid-template-columns: 1fr 1fr; }
   .hero__sector:nth-child(3) { padding-inline-start: 0; }
-  .hero__media::after, :host-context([dir='rtl']) .hero__media::after { background: rgb(20 27 45 / 0.8); }
+  .hero__media::after { background: rgb(20 27 45 / 0.8); }
 }
 @media (max-width: 480px) {
   .hero__sectors { grid-template-columns: 1fr; }

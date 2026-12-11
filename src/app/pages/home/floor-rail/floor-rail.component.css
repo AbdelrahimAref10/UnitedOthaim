@@ -32,7 +32,7 @@
 }
 .rail__arrow { font-size: 0.55rem; color: var(--brand-pink); transition: transform var(--dur) var(--ease-out); }
 .rail__arrow.is-down { transform: rotate(180deg); }
-.rail__number { font-size: 1.25rem; font-weight: 800; color: var(--brand-pink); text-shadow: 0 0 10px rgb(255 93 125 / 0.6); }
+.rail__number { font-size: 1.25rem; font-weight: 800; color: var(--brand-pink); }
 
 .rail__floors { display: flex; flex-direction: column-reverse; gap: 0.1rem; }
 

@@ -1,139 +1,62 @@
 import { Sector } from '../../core/models/content.model';
 
-/** Content for the "Next Consulting Solutions" page. Edit text, images and projects here. */
+const NCS = 'assets/images/next-consulting';
+
+/** Content for the "Next Consulting Solutions" page. Everything here comes from the company profile. */
 export const nextConsulting: Sector = {
-  id: "next-consulting",
+  id: 'next-consulting',
   name: {
-    en: "Next Consulting Solutions",
-    ar: "الحلول الاستشارية التالية"
+    en: 'Next Consulting Solutions',
+    ar: 'الحلول الاستشارية التالية',
   },
   summary: {
-    en: "Advanced IT consulting and technology solutions",
-    ar: "حلول استشارية تقنية متقدمة"
+    en: 'Microsoft Dynamics 365 partner for government and private sector',
+    ar: 'شريك Microsoft Dynamics 365 للجهات الحكومية والقطاع الخاص',
   },
   intro: {
-    en: "A distinguished team of programmers and business developers to provide technical software to government agencies and the private sector, specializing in Microsoft applications and other professional applications and programs.",
-    ar: "حلول استشارية تقنية متقدمة وحلول تكنولوجية للشركات الحديثة. نقدم خدمات تكنولوجية متطورة وحلول معلوماتية واستشارات استراتيجية لمساعدة الشركات على الازدهار في العصر الرقمي."
+    en: 'A distinguished team of programmers and business developers to provide technical software to government agencies and the private sector, specializing in Microsoft applications and other professional applications and programs.',
+    ar: 'فريق مميز من المبرمجين ومطوري الأعمال لتقديم البرامج التقنية للجهات الحكومية والقطاع الخاص، متخصصون في تطبيقات مايكروسوفت والتطبيقات والبرامج الاحترافية الأخرى.',
   },
-  cover: "assets/images/services/consulting2.webp",
+  cover: 'assets/images/services/consulting2.webp',
   servicesIntro: {
-    en: "We provide cutting-edge IT consulting and technology solutions. Our services help businesses thrive in the digital age with innovative technology strategies and implementations.",
-    ar: "نقدم استشارات تقنية متقدمة وحلول تكنولوجية. تساعد خدماتنا الشركات على الازدهار في العصر الرقمي باستراتيجيات وتنفيذات تكنولوجية مبتكرة."
+    en: 'We chose to be a Microsoft Dynamics 365 partner due to its excellence and its inclusion of integrated professional applications in all fields.',
+    ar: 'اخترنا أن نكون شركاء Microsoft Dynamics 365 بسبب تميزها واشتمالها على تطبيقات متكاملة احترافية في كافة المجالات.',
   },
   services: [
-    {
-      title: {
-        en: "Technology Assessment",
-        ar: "تقييم التكنولوجيا"
-      },
-      description: {
-        en: "Comprehensive analysis of current technology infrastructure.",
-        ar: "تحليل شامل للبنية التحتية التكنولوجية الحالية."
-      }
-    },
-    {
-      title: {
-        en: "Strategy Development",
-        ar: "تطوير الاستراتيجية"
-      },
-      description: {
-        en: "Custom technology strategy aligned with business goals.",
-        ar: "استراتيجية تكنولوجية مخصصة تتماشى مع أهداف العمل."
-      }
-    },
-    {
-      title: {
-        en: "Implementation",
-        ar: "التنفيذ"
-      },
-      description: {
-        en: "Professional implementation of technology solutions.",
-        ar: "تنفيذ احترافي للحلول التكنولوجية."
-      }
-    },
-    {
-      title: {
-        en: "Integration & Testing",
-        ar: "التكامل والاختبار"
-      },
-      description: {
-        en: "Seamless integration and comprehensive testing.",
-        ar: "تكامل سلس واختبار شامل."
-      }
-    },
-    {
-      title: {
-        en: "Training & Support",
-        ar: "التدريب والدعم"
-      },
-      description: {
-        en: "Staff training and ongoing technical support.",
-        ar: "تدريب الموظفين والدعم الفني المستمر."
-      }
-    }
+    { title: { en: 'Sales', ar: 'المبيعات' }, description: { en: 'Dynamics 365 applications for managing sales.', ar: 'تطبيقات Dynamics 365 لإدارة المبيعات.' } },
+    { title: { en: 'Service', ar: 'الخدمة' }, description: { en: 'Dynamics 365 applications for customer service.', ar: 'تطبيقات Dynamics 365 لخدمة العملاء.' } },
+    { title: { en: 'Marketing', ar: 'التسويق' }, description: { en: 'Dynamics 365 applications for marketing.', ar: 'تطبيقات Dynamics 365 للتسويق.' } },
+    { title: { en: 'Finance', ar: 'المالية' }, description: { en: 'Dynamics 365 Finance and Business Central for financial management.', ar: 'Dynamics 365 Finance وBusiness Central للإدارة المالية.' } },
+    { title: { en: 'Human resources', ar: 'الموارد البشرية' }, description: { en: 'Dynamics 365 applications for human resources.', ar: 'تطبيقات Dynamics 365 للموارد البشرية.' } },
+    { title: { en: 'Operations', ar: 'العمليات' }, description: { en: 'Dynamics 365 Finance and Operations for operations and supply chain.', ar: 'Dynamics 365 Finance and Operations للعمليات وسلاسل الإمداد.' } },
+    { title: { en: 'Commerce', ar: 'التجارة' }, description: { en: 'Dynamics 365 applications for commerce.', ar: 'تطبيقات Dynamics 365 للتجارة.' } },
   ],
-  gallery: [
-    "assets/images/hero-slide-3.jpg",
-    "assets/images/hero-slide-1.jpg",
-    "assets/images/hero-slide-2.jpg"
-  ],
+  gallery: [],
   projects: [],
   strengths: [
-    {
-      icon: "idea",
-      title: {
-        en: "Innovation",
-        ar: "الابتكار"
-      },
-      description: {
-        en: "Cutting-edge technology solutions and strategies.",
-        ar: "حلول واستراتيجيات تكنولوجية متطورة."
-      }
-    },
-    {
-      icon: "cap",
-      title: {
-        en: "Expert Consultation",
-        ar: "استشارة خبيرة"
-      },
-      description: {
-        en: "Experienced IT consultants with industry expertise.",
-        ar: "استشاريون تقنيون ذوو خبرة في الصناعة."
-      }
-    },
-    {
-      icon: "growth",
-      title: {
-        en: "Scalable Solutions",
-        ar: "حلول قابلة للتوسع"
-      },
-      description: {
-        en: "Technology solutions that grow with your business.",
-        ar: "حلول تكنولوجية تنمو مع عملك."
-      }
-    },
-    {
-      icon: "shield",
-      title: {
-        en: "Security Focus",
-        ar: "التركيز على الأمان"
-      },
-      description: {
-        en: "Robust security measures and data protection.",
-        ar: "تدابير أمنية قوية وحماية البيانات."
-      }
-    }
+    { icon: 'award', title: { en: 'Microsoft Solutions Partner', ar: 'شريك حلول مايكروسوفت' }, description: { en: 'A Microsoft Dynamics 365 partner.', ar: 'شريك معتمد لـ Microsoft Dynamics 365.' } },
+    { icon: 'users', title: { en: 'Programmers and business developers', ar: 'مبرمجون ومطورو أعمال' }, description: { en: 'A distinguished team that understands both the software and the business.', ar: 'فريق مميز يجمع بين البرمجة وفهم الأعمال.' } },
+    { icon: 'building', title: { en: 'Government and private sector', ar: 'القطاع الحكومي والخاص' }, description: { en: 'Technical software for government agencies and private companies.', ar: 'برامج تقنية للجهات الحكومية والقطاع الخاص.' } },
+    { icon: 'layers', title: { en: 'Integrated applications', ar: 'تطبيقات متكاملة' }, description: { en: 'Professional applications that cover every field of the business.', ar: 'تطبيقات احترافية تغطي كافة مجالات الأعمال.' } },
   ],
-  clients: [
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30
-  ]
+  products: [
+    { name: 'Microsoft Dynamics 365 Finance and Operations', logo: `${NCS}/dynamics-365-finance-operations.png` },
+    { name: 'Microsoft Dynamics 365 Business Central', logo: `${NCS}/dynamics-365-business-central.png` },
+  ],
+  website: 'https://www.next-cs.net',
+  clients: [],
+  clientImages: [
+    { name: 'Kingdom Holding', logo: `${NCS}/client-kingdom-holding.png` },
+    { name: 'Majmaah University', logo: `${NCS}/client-majmaah-university.png` },
+    { name: 'Strategic Management Office', logo: `${NCS}/client-strategic-management-office.png` },
+    { name: 'Qassim University', logo: `${NCS}/client-qassim-university.png` },
+    { name: 'Al Daajan Holding', logo: `${NCS}/client-al-daajan-holding.png` },
+    { name: 'Saudi Re', logo: `${NCS}/client-saudi-re.png` },
+    { name: 'HungerStation', logo: `${NCS}/client-hungerstation.png` },
+    { name: 'Al-Falah', logo: `${NCS}/client-al-falah.png` },
+    { name: 'House of Donuts', logo: `${NCS}/client-house-of-donuts.png` },
+    { name: 'Human Capability Development Program', logo: `${NCS}/client-hcdp.png` },
+    { name: 'The Financial Academy', logo: `${NCS}/client-financial-academy.png` },
+    { name: 'Al Othaim United', logo: `${NCS}/client-united-othaim.png` },
+  ],
 };

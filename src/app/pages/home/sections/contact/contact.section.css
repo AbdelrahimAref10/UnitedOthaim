@@ -14,7 +14,7 @@
   color: var(--on-inverse-muted);
 }
 .contact__details dt app-icon { color: var(--accent-on-inverse); font-size: 1.1rem; }
-.contact__details dd { margin: 0.35rem 0 0; font-size: var(--step-1); color: var(--on-inverse); }
+.contact__details dd { margin: 0.35rem 0 0; font-size: var(--step-1); color: var(--on-inverse); overflow-wrap: anywhere; }
 .contact__details a:hover { color: #ff8ba3; }
 .contact__map {
   display: inline-block;
@@ -63,3 +63,4 @@
 
 @media (max-width: 960px) { .contact { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }
+.contact__code { display: block; margin-top: 0.35rem; font-size: var(--step-0); color: var(--on-inverse-muted); }

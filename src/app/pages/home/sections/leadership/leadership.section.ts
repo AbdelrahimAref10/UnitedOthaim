@@ -36,7 +36,7 @@ import { LEADERS } from '../../../../data/company';
     .leader__photo {
       position: relative; aspect-ratio: 1; margin-bottom: 1.25rem; overflow: hidden;
       border-radius: var(--radius-md);
-      background: linear-gradient(160deg, var(--surface-2), var(--accent-soft));
+      background: var(--surface-2);
     }
     .leader__photo img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; transition: transform .8s var(--ease-out); }
     .leader:hover .leader__photo img { transform: scale(1.04); }

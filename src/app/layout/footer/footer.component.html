@@ -3,7 +3,7 @@
     <div class="footer__brand">
       <img src="assets/images/logo.png" alt="{{ 'brandShort' | t }}" width="220" height="74" loading="lazy" />
       <p>{{ 'footer.about' | t }}</p>
-      <a [href]="company.profilePdf" target="_blank" rel="noopener" class="footer__profile">
+      <a [href]="company.profilePdf | loc" download target="_blank" rel="noopener" class="footer__profile">
         <app-icon name="download" /> {{ 'actions.downloadProfile' | t }}
       </a>
     </div>
@@ -29,8 +29,8 @@
     <div class="footer__col">
       <h2>{{ 'footer.reach' | t }}</h2>
       <ul class="footer__contact">
-        <li><app-icon name="phone" /><a [href]="'tel:' + company.phone" dir="ltr">{{ company.phone }}</a></li>
-        <li><app-icon name="mail" /><a [href]="'mailto:' + company.email">{{ company.email }}</a></li>
+        <li><app-icon name="phone" /><a [href]="company.phoneLink"><bdi dir="ltr">{{ company.phone }}</bdi></a></li>
+        <li><app-icon name="mail" /><a [href]="'mailto:' + company.email"><bdi dir="ltr">{{ company.email }}</bdi></a></li>
         <li><app-icon name="pin" /><span>{{ company.address | loc }}</span></li>
       </ul>
     </div>

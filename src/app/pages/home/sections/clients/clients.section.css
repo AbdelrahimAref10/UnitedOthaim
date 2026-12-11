@@ -5,7 +5,6 @@
   gap: 1rem;
   margin-top: clamp(3rem, 6vw, 4.5rem);
   direction: ltr; /* the loop math is the same in both languages */
-  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 
@@ -43,11 +42,31 @@
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee { mask-image: none; padding-inline: var(--gutter); }
+  .marquee { padding-inline: var(--gutter); }
   .marquee__track { width: auto; animation: none; }
   .marquee__group { flex-wrap: wrap; justify-content: center; }
   .marquee__group[aria-hidden] { display: none; }
 }
 @media (max-width: 640px) {
   .marquee__logo { width: 9rem; height: 5.5rem; }
+}
+
+/* Success partners */
+.partners {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) 2.4fr;
+  gap: 1.5rem 3rem;
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: clamp(2rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--line);
+}
+.partners__text h3 { font-size: var(--step-2); }
+.partners__text p { margin-top: 0.35rem; font-size: var(--step--1); color: var(--text-muted); }
+.partners__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.875rem; }
+.partners__tile { height: 5.5rem; transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+.partners__tile:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+@media (max-width: 900px) {
+  .partners { grid-template-columns: 1fr; }
+  .partners__list { grid-template-columns: 1fr 1fr; }
 }

@@ -37,7 +37,7 @@
   "home": {
     "hero": {
       "title": "Building, lifting and investing in the Kingdom since 1994.",
-      "lead": "A Saudi group delivering contracting, elevators, investment and technology consulting to the public and private sectors.",
+      "lead": "A Saudi group working in contracting, elevators, real estate investment and hospitality, and Microsoft business solutions for the public and private sectors.",
       "sectorsLabel": "Our sectors"
     },
     "about": {
@@ -89,35 +89,35 @@
     "figures": {
       "kicker": "Our record",
       "title": "Three decades, measured in results",
-      "lead": "What our work across the public and private sectors of the Kingdom adds up to."
+      "lead": "Figures from our company profile, across all sectors."
     },
     "why": {
       "title": "Why clients choose us",
       "lead": "Government entities and private companies have trusted us with work that has to be done right the first time.",
       "f1": {
         "title": "Three decades of proven work",
-        "text": "Over 30 years in the Saudi market, with hundreds of completed projects and thousands of clients across the Kingdom."
+        "text": "From a trading establishment in 1994 to a group trusted by government, private and civil entities across the Kingdom."
       },
       "f2": {
         "title": "Several sectors under one partner",
-        "text": "Elevators, contracting, investment and IT consulting from one accountable company."
+        "text": "Contracting, elevators, real estate and hospitality, and business software from one accountable company."
       },
       "f3": {
         "title": "First-Class classification",
-        "text": "Our contracting sector holds a First-Class classification, and we partner with leading international manufacturers."
+        "text": "Our contracting sector holds a First-Class classification, and our elevator sector works with KONE, OTIS, Mitsubishi Electric and Ailan."
       },
       "f4": {
-        "title": "Modern methods",
-        "text": "Current technology and proven methods for efficient, sustainable and cost-effective results."
+        "title": "Qualified real estate developer",
+        "text": "Qualified as a real estate developer by the Ministry of Municipalities and Housing."
       },
       "kicker": "Why us",
       "f5": {
         "title": "Trusted on sensitive sites",
-        "text": "Ministries, universities, royal and military facilities rely on our teams."
+        "text": "Projects for ministries, universities, hospitals, the Royal Protocol and security entities."
       },
       "f6": {
         "title": "Support after handover",
-        "text": "Dedicated maintenance and spare parts divisions keep systems running."
+        "text": "More than 5,000 elevators under our maintenance, backed by a dedicated spare parts division."
       },
       "since": "in the Saudi market since 1994"
     },
@@ -166,6 +166,10 @@
     "cta": {
       "title": "Have a project in mind?",
       "text": "Tell us about it and we'll connect you with the right sector team."
+    },
+    "partners": {
+      "title": "Success partners",
+      "lead": "Our elevator sector works with leading manufacturers."
     }
   },
   "contact": {
@@ -186,7 +190,8 @@
       "required": "Enter your {field}.",
       "invalidEmail": "Enter an email address like name@company.com.",
       "sent": "Your email app is open with the message. Send it from there to reach us."
-    }
+    },
+    "nationalAddress": "Short national address"
   },
   "sector": {
     "breadcrumb": "Sectors",
@@ -210,7 +215,16 @@
     "openProject": "View project details",
     "sections": "On this page",
     "servicesTitle": "Complete solutions for your needs",
-    "strengthsTitle": "Why clients choose this sector"
+    "strengthsTitle": "Why clients choose this sector",
+    "stats": "In numbers",
+    "partners": "Success partners",
+    "partnersLead": "Besides our exclusive agencies, we work with leading elevator manufacturers.",
+    "units": "Business units",
+    "products": "Products we implement",
+    "fields": "Fields covered",
+    "visit": "Visit website",
+    "allProjects": "All",
+    "download": "Download the profile"
   },
   "footer": {
     "about": "A Saudi group working across contracting, elevators, investment and technology consulting since 1994.",

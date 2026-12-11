@@ -42,17 +42,6 @@
 .collage__years em { font-style: normal; opacity: 0.75; }
 .collage__badge-text { font-size: var(--step--1); font-weight: 500; opacity: 0.92; }
 
-.collage__dots {
-  position: absolute;
-  z-index: -1;
-  inset-block-start: -1.75rem;
-  inset-inline-start: -1.75rem;
-  width: 9rem;
-  height: 9rem;
-  background-image: radial-gradient(var(--accent-text) 1.6px, transparent 1.6px);
-  background-size: 16px 16px;
-  opacity: 0.35;
-}
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 /* ---------- Story ---------- */
@@ -104,9 +93,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(40rem 22rem at 0% 0%, rgb(179 18 58 / 0.35), transparent 70%),
-    linear-gradient(to top, rgb(20 27 45 / 0.85), rgb(20 27 45 / 0.4));
+  background: rgb(20 27 45 / 0.8);
 }
 
 .journey__label { font-size: var(--step--1); font-weight: 600; color: var(--brand-pink); }
@@ -123,10 +110,7 @@
   font-stretch: 85%;
   line-height: 1;
   letter-spacing: -0.03em;
-  background: linear-gradient(120deg, #ffffff 30%, #ff8ba3);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--white);
 }
 :host-context([dir='rtl']) .journey__year { line-height: 1.25; letter-spacing: 0; }
 .journey__title { margin-top: 1rem; font-size: var(--step-3); }
@@ -165,7 +149,7 @@
 .journey__fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, var(--brand-crimson), var(--brand-pink));
+  background: var(--brand-pink);
   transform-origin: left;
   animation: fill 6s linear forwards;
 }

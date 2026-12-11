@@ -18,4 +18,16 @@
       </div>
     }
   </div>
+
+  <div class="container partners" reveal [revealDelay]="200">
+    <div class="partners__text">
+      <h3>{{ 'home.partners.title' | t }}</h3>
+      <p>{{ 'home.partners.lead' | t }}</p>
+    </div>
+    <ul class="partners__list">
+      @for (p of partners; track p.name) {
+        <li class="logo-tile partners__tile"><img [src]="p.logo" [alt]="p.name" loading="lazy" /></li>
+      }
+    </ul>
+  </div>
 </section>

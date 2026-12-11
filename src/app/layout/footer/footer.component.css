@@ -10,7 +10,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg, var(--brand-crimson), var(--brand-pink), var(--brand-crimson));
+  background: var(--brand-crimson);
 }
 
 .footer__grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 3rem; }

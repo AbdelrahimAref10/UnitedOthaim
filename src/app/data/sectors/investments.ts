@@ -8,49 +8,25 @@ export const investments: Sector = {
     ar: "قطاع الاستثمارات"
   },
   summary: {
-    en: "Strategic investments and partnerships",
-    ar: "الاستثمارات والشراكات الاستراتيجية"
+    en: "Real estate development and hospitality",
+    ar: "التطوير العقاري والضيافة"
   },
   intro: {
-    en: "One of our most important investment activities is real estate development, whether in developing land or existing properties. We have a proven track record of outstanding projects at the Kingdom level, and the company is one of the companies qualified as a real estate developer by the Ministry of Municipalities and Housing.",
-    ar: "أحد أهم أنشطتنا الاستثمارية هو تطوير العقارات، سواء في تطوير الأراضي أو العقارات الموجودة. لدينا سجل حافل مثبت من المشاريع المتميزة على مستوى المملكة، والشركة هي إحدى الشركات المؤهلة كمطور عقاري من قبل وزارة الشؤون البلدية والإسكان."
+    en: "The investment sector works through two units: real estate development and marketing, qualified by the Ministry of Municipalities and Housing, and Al Othaim United Hospitality, active in hotels and hospitality for more than twenty years.",
+    ar: "يعمل قطاع الاستثمار من خلال وحدتين: وحدة التطوير والتسويق العقاري المؤهلة من وزارة البلديات والإسكان، والعثيم المتحدة للضيافة العاملة في الفنادق والضيافة منذ أكثر من عشرين عامًا."
   },
   cover: "assets/images/services/investment2.webp",
   servicesIntro: {
-    en: "The Hospitality Sector works to provide the best services in the hospitality industry and development. We specialize in real estate development, hotel management, and comprehensive hospitality services including accommodation, food and beverage, entertainment, events, and tourism logistics. Our investment activities focus on developing land and existing properties, with a proven track record of outstanding projects at the Kingdom level.",
-    ar: "يعمل قطاع الضيافة على تقديم أفضل الخدمات في صناعة الضيافة والتطوير. نتخصص في تطوير العقارات وإدارة الفنادق وخدمات الضيافة الشاملة بما في ذلك الإقامة والطعام والشراب والترفيه والفعاليات والخدمات اللوجستية السياحية. تركز أنشطتنا الاستثمارية على تطوير الأراضي والعقارات الموجودة، مع سجل حافل مثبت من المشاريع المتميزة على مستوى المملكة."
+    en: "Real estate development across the Kingdom, and hotel and hospitality services in Riyadh and Makkah.",
+    ar: "تطوير عقاري على مستوى المملكة، وخدمات فندقية وضيافة في الرياض ومكة المكرمة."
   },
   services: [
-    {
-      title: {
-        en: "Management and Provision of Hotel Services",
-        ar: "إدارة وتقديم خدمات الفنادق"
-      },
-      description: {
-        en: "Professional hotel management services ensuring exceptional guest experiences, operational excellence, and brand standards compliance.",
-        ar: "خدمات إدارة فنادق احترافية تضمن تجارب ضيوف استثنائية والتميز التشغيلي والامتثال لمعايير العلامة التجارية."
-      }
-    },
-    {
-      title: {
-        en: "Food and Beverage Services",
-        ar: "خدمات الطعام والشراب"
-      },
-      description: {
-        en: "Premium dining experiences with diverse culinary offerings, catering services, and restaurant management across our hospitality portfolio.",
-        ar: "تجارب طعام متميزة مع عروض طهي متنوعة وخدمات تقديم الطعام وإدارة المطاعم عبر محفظة الضيافة لدينا."
-      }
-    },
-    {
-      title: {
-        en: "Entertainment Services",
-        ar: "خدمات الترفيه"
-      },
-      description: {
-        en: "Comprehensive entertainment services including recreational facilities, leisure activities, and guest engagement programs.",
-        ar: "خدمات ترفيهية شاملة تشمل المرافق الترفيهية والأنشطة الترفيهية وبرامج تفاعل الضيوف."
-      }
-    }
+    { title: { en: "Real estate development", ar: "التطوير العقاري" }, description: { en: "Developing land and existing properties, from master plans to villas, towers and markets.", ar: "تطوير الأراضي والعقارات القائمة، من المخططات إلى الفلل والأبراج والأسواق." } },
+    { title: { en: "Tourist accommodation", ar: "الإيواء السياحي" }, description: { en: "Developing housing services and tourist accommodation facilities.", ar: "تطوير خدمات الإسكان ومرافق الإيواء السياحي." } },
+    { title: { en: "Hotel management", ar: "إدارة الفنادق" }, description: { en: "Management and provision of hotel services.", ar: "إدارة وتقديم الخدمات الفندقية." } },
+    { title: { en: "Food and beverage", ar: "الطعام والشراب" }, description: { en: "Food and beverage services for our hotels and guests.", ar: "خدمات الطعام والشراب لفنادقنا وضيوفنا." } },
+    { title: { en: "Events and entertainment", ar: "الحفلات والترفيه" }, description: { en: "Entertainment services, and events and conferences services.", ar: "خدمات الترفيه وخدمات الحفلات والمؤتمرات." } },
+    { title: { en: "Tourism logistics", ar: "اللوجستيات السياحية" }, description: { en: "Transportation and tourism logistics services.", ar: "خدمات النقل والخدمات اللوجستية السياحية." } }
   ],
   gallery: [
     "assets/images/investment/proj8.jpg",
@@ -67,7 +43,8 @@ export const investments: Sector = {
         en: "Comprehensive master plan development project for residential and commercial development in Al-Jouf region.",
         ar: "مشروع تطوير مخطط رئيسي شامل للتطوير السكني والتجاري في منطقة الجوف."
       },
-      image: "assets/images/investment/proj1.jpg"
+      image: "assets/images/investment/proj1.jpg",
+      group: "realEstate"
     },
     {
       title: {
@@ -78,7 +55,8 @@ export const investments: Sector = {
         en: "Strategic master plan development for mixed-use community in Riyadh with residential, commercial, and recreational facilities.",
         ar: "تطوير مخطط رئيسي استراتيجي لمجتمع متعدد الاستخدامات في الرياض مع مرافق سكنية وتجارية وترفيهية."
       },
-      image: "assets/images/investment/proj2.jpg"
+      image: "assets/images/investment/proj2.jpg",
+      group: "realEstate"
     },
     {
       title: {
@@ -89,7 +67,8 @@ export const investments: Sector = {
         en: "Premium residential villa development project offering luxury living spaces in prime Riyadh location.",
         ar: "مشروع تطوير فلل سكنية فاخرة يوفر مساحات معيشة فاخرة في موقع متميز في الرياض."
       },
-      image: "assets/images/investment/proj3.jpg"
+      image: "assets/images/investment/proj3.jpg",
+      group: "realEstate"
     },
     {
       title: {
@@ -100,7 +79,8 @@ export const investments: Sector = {
         en: "Exclusive villa development project in the holy city of Medina, combining modern amenities with cultural heritage.",
         ar: "مشروع تطوير فلل حصري في المدينة المقدسة، يجمع بين المرافق الحديثة والتراث الثقافي."
       },
-      image: "assets/images/investment/proj4.jpg"
+      image: "assets/images/investment/proj4.jpg",
+      group: "realEstate"
     },
     {
       title: {
@@ -111,7 +91,8 @@ export const investments: Sector = {
         en: "Iconic high-rise tower development in the holy city of Mecca, featuring luxury residential and commercial spaces.",
         ar: "تطوير برج شاهق مميز في المدينة المقدسة مكة، يتميز بمساحات سكنية وتجارية فاخرة."
       },
-      image: "assets/images/investment/proj5.jpg"
+      image: "assets/images/investment/proj5.jpg",
+      group: "realEstate"
     },
     {
       title: {
@@ -122,7 +103,8 @@ export const investments: Sector = {
         en: "Modern vegetable market development project providing state-of-the-art trading facilities for agricultural products.",
         ar: "مشروع تطوير سوق خضار حديث يوفر مرافق تجارية متطورة للمنتجات الزراعية."
       },
-      image: "assets/images/investment/proj6.jpg"
+      image: "assets/images/investment/proj6.jpg",
+      group: "realEstate"
     },
     {
       title: {
@@ -133,7 +115,8 @@ export const investments: Sector = {
         en: "Specialized gold market development featuring modern retail spaces and trading facilities in Medina.",
         ar: "تطوير سوق ذهب متخصص يتميز بمساحات بيع بالتجزئة الحديثة ومرافق تجارية في المدينة."
       },
-      image: "assets/images/investment/proj7.jpg"
+      image: "assets/images/investment/proj7.jpg",
+      group: "realEstate"
     },
     {
       title: {
@@ -144,7 +127,8 @@ export const investments: Sector = {
         en: "Urban development project along King Khalid Street, enhancing commercial and residential infrastructure.",
         ar: "مشروع تطوير حضري على طول شارع الملك خالد، يعزز البنية التحتية التجارية والسكنية."
       },
-      image: "assets/images/investment/proj8.jpg"
+      image: "assets/images/investment/proj8.jpg",
+      group: "realEstate"
     },
     {
       title: {
@@ -155,7 +139,8 @@ export const investments: Sector = {
         en: "Comprehensive street development project improving urban infrastructure and commercial facilities in Medina.",
         ar: "مشروع تطوير شارع شامل يحسن البنية التحتية الحضرية والمرافق التجارية في المدينة."
       },
-      image: "assets/images/investment/proj9.jpg"
+      image: "assets/images/investment/proj9.jpg",
+      group: "realEstate"
     },
     {
       title: {
@@ -166,7 +151,8 @@ export const investments: Sector = {
         en: "Premium hotel development offering luxury accommodation and hospitality services in the heart of Riyadh.",
         ar: "تطوير فندق فاخر يوفر إقامة فاخرة وخدمات ضيافة في قلب الرياض."
       },
-      image: "assets/images/investment/proj10.png"
+      image: "assets/images/investment/proj10.png",
+      group: "hospitality"
     },
     {
       title: {
@@ -177,7 +163,8 @@ export const investments: Sector = {
         en: "International standard hotel development in Mecca, providing exceptional hospitality services for pilgrims and visitors.",
         ar: "تطوير فندق بمعايير دولية في مكة، يوفر خدمات ضيافة استثنائية للحجاج والزوار."
       },
-      image: "assets/images/investment/proj11.png"
+      image: "assets/images/investment/proj11.png",
+      group: "hospitality"
     },
     {
       title: {
@@ -188,7 +175,8 @@ export const investments: Sector = {
         en: "Luxury hotel development in Mecca, designed to provide comfortable accommodation during religious seasons.",
         ar: "تطوير فندق فاخر في مكة، مصمم لتوفير إقامة مريحة خلال المواسم الدينية."
       },
-      image: "assets/images/investment/proj12.png"
+      image: "assets/images/investment/proj12.png",
+      group: "hospitality"
     },
     {
       title: {
@@ -199,7 +187,8 @@ export const investments: Sector = {
         en: "Premium hotel development in Mecca, offering world-class hospitality services and luxury amenities.",
         ar: "تطوير فندق فاخر في مكة، يقدم خدمات ضيافة عالمية المستوى ومرافق فاخرة."
       },
-      image: "assets/images/investment/proj13.png"
+      image: "assets/images/investment/proj13.png",
+      group: "hospitality"
     },
     {
       title: {
@@ -210,54 +199,55 @@ export const investments: Sector = {
         en: "Five-star hotel development in Riyadh, featuring premium accommodation, dining, and conference facilities.",
         ar: "تطوير فندق خمس نجوم في الرياض، يتميز بإقامة فاخرة ومرافق طعام ومؤتمرات متميزة."
       },
-      image: "assets/images/investment/proj14.png"
+      image: "assets/images/investment/proj14.png",
+      group: "hospitality"
     }
   ],
   strengths: [
+    { icon: "building", title: { en: "Qualified real estate developer", ar: "مطوّر عقاري مؤهل" }, description: { en: "Qualified as a real estate developer by the Ministry of Municipalities and Housing.", ar: "الشركة مؤهلة كمطوّر عقاري من وزارة البلديات والإسكان." } },
+    { icon: "award", title: { en: "Proven track record", ar: "سجل حافل" }, description: { en: "Outstanding projects at the Kingdom level, in Riyadh, Makkah, Madinah, Al-Jouf and Unaizah.", ar: "مشاريع متميزة على مستوى المملكة في الرياض ومكة المكرمة والمدينة المنورة والجوف وعنيزة." } },
+    { icon: "clock", title: { en: "Twenty years in hospitality", ar: "عشرون عامًا في الضيافة" }, description: { en: "More than twenty years in hotels, hospitality and entertainment.", ar: "أكثر من عشرين عامًا في الفنادق والضيافة والترفيه." } },
+    { icon: "coin", title: { en: "Investment capabilities", ar: "إمكانيات استثمارية" }, description: { en: "Comprehensive experience and investment capabilities that enable success for the company, the sector and our partners.", ar: "خبرة متكاملة وإمكانيات استثمارية تحقق النجاح للشركة والقطاع ولجميع شركائنا." } }
+  ],
+  units: [
     {
-      icon: "star",
-      title: {
-        en: "Comprehensive Experience",
-        ar: "خبرة شاملة"
+      title: { en: 'Real Estate Development and Marketing Unit', ar: 'وحدة التطوير والتسويق العقاري' },
+      text: {
+        en: 'One of our most important investment activities is real estate development, whether in developing land or existing properties. We have a proven track record of outstanding projects at the Kingdom level, and the company is one of the companies qualified as a real estate developer by the Ministry of Municipalities and Housing.',
+        ar: 'أحد أهم الأنشطة الاستثمارية، ونعمل على تطوير العقارات سواء في تطوير الأراضي أو العقارات القائمة، ولدينا سجل حافل بالمشاريع المتميزة على مستوى المملكة، كما أن الشركة هي إحدى الشركات المؤهلة كمطوّر عقاري من وزارة البلديات والإسكان.',
       },
-      description: {
-        en: "Al Othaim Hospitality is distinguished by its comprehensive experience in providing hospitality services across all sectors of the industry.",
-        ar: "تتميز ضيافة العثيم بخبرتها الشاملة في تقديم خدمات الضيافة عبر جميع قطاعات الصناعة."
-      }
+      image: 'assets/images/investment/proj3.jpg',
     },
     {
-      icon: "coin",
-      title: {
-        en: "Investment Capabilities",
-        ar: "القدرات الاستثمارية"
+      title: { en: 'Al Othaim United Hospitality', ar: 'العثيم المتحدة للضيافة' },
+      text: {
+        en: 'For more than twenty years, the company has continued in the field of hospitality and hotels, and has developed in various areas, especially those related to hotels, hospitality, and entertainment.',
+        ar: 'منذ أكثر من عشرين عامًا استثمرت الشركة في مجال الضيافة والفندقة، وتطورت في مجالات مختلفة وبشكل خاص في المجالات المرتبطة بالفنادق والضيافة والترفيه.',
       },
-      description: {
-        en: "Strong investment capabilities enable success for the company, the sector, and all our partners through strategic capital deployment.",
-        ar: "القدرات الاستثمارية القوية تمكن النجاح للشركة والقطاع وجميع شركائنا من خلال نشر رأس المال الاستراتيجي."
-      }
+      quote: { en: 'Trust... Credibility... Continued partnership with the client.', ar: 'الثقة... المصداقية... استمرار الشراكة مع العميل.' },
+      image: 'assets/images/investment/hospitality/service-2.jpg',
+      pointsTitle: {
+        en: 'The Hospitality Sector works to provide the best services in the hospitality industry and development in the following areas:',
+        ar: 'يعمل قطاع الضيافة على تقديم أفضل الخدمات في صناعة وتطوير الضيافة في المجالات التالية:',
+      },
+      points: [
+        { en: 'Developing housing services and tourist accommodation facilities', ar: 'تطوير خدمات الإسكان ومرافق الإيواء السياحي' },
+        { en: 'Management and provision of hotel services', ar: 'إدارة وتقديم الخدمات الفندقية' },
+        { en: 'Food and beverage services', ar: 'خدمات الطعام والشراب' },
+        { en: 'Entertainment services', ar: 'خدمات الترفيه' },
+        { en: 'Events and conferences services', ar: 'خدمات الحفلات والمؤتمرات' },
+        { en: 'Transportation and tourism logistics services', ar: 'خدمات النقل والخدمات اللوجستية السياحية' },
+      ],
+      noteTitle: { en: 'Why we are unique', ar: 'لماذا نتميز' },
+      note: {
+        en: 'Al Othaim Hospitality is distinguished by its comprehensive experience in providing its services, and the investment capabilities the company possesses, which enables success for the company, the sector, and all our partners.',
+        ar: 'تتميز العثيم للضيافة بالخبرة المتكاملة في تقديم خدماتها، والإمكانيات الاستثمارية التي تمتلكها الشركة، مما يمكّن من تحقيق النجاح للشركة والقطاع ولجميع شركائنا.',
+      },
     },
-    {
-      icon: "award",
-      title: {
-        en: "Proven Track Record",
-        ar: "سجل حافل مثبت"
-      },
-      description: {
-        en: "Outstanding projects at the Kingdom level with qualification as a real estate developer by the Ministry of Municipalities and Housing.",
-        ar: "مشاريع متميزة على مستوى المملكة مع التأهيل كمطور عقاري من قبل وزارة الشؤون البلدية والإسكان."
-      }
-    },
-    {
-      icon: "handshake",
-      title: {
-        en: "Strategic Partnerships",
-        ar: "شراكات استراتيجية"
-      },
-      description: {
-        en: "Successful partnerships and investments in existing companies, helping businesses finance operations and expansions for mutual growth.",
-        ar: "شراكات واستثمارات ناجحة في الشركات القائمة، مساعدة الشركات في تمويل العمليات والتوسعات للنمو المتبادل."
-      }
-    }
+  ],
+  projectGroups: [
+    { id: 'realEstate', label: { en: 'Real estate', ar: 'التطوير العقاري' } },
+    { id: 'hospitality', label: { en: 'Hospitality', ar: 'الضيافة' } },
   ],
   clients: [
     31,

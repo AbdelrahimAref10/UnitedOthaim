@@ -8,20 +8,20 @@
       <dl class="contact__details">
         <div>
           <dt><app-icon name="phone" />{{ 'contact.phone' | t }}</dt>
-          <dd><a [href]="'tel:' + company.phone" dir="ltr">{{ company.phone }}</a></dd>
+          <dd><a [href]="company.phoneLink"><bdi dir="ltr">{{ company.phone }}</bdi></a></dd>
         </div>
         <div>
           <dt><app-icon name="mail" />{{ 'contact.email' | t }}</dt>
-          <dd><a [href]="'mailto:' + company.email">{{ company.email }}</a></dd>
+          <dd><a [href]="'mailto:' + company.email"><bdi dir="ltr">{{ company.email }}</bdi></a></dd>
         </div>
         <div>
           <dt><app-icon name="fax" />{{ 'contact.fax' | t }}</dt>
-          <dd dir="ltr">{{ company.fax }}</dd>
+          <dd><bdi dir="ltr">{{ company.fax }}</bdi></dd>
         </div>
         <div>
           <dt><app-icon name="pin" />{{ 'contact.address' | t }}</dt>
           <dd>
-            {{ company.address | loc }}
+            {{ company.address | loc }}<span class="contact__code">{{ 'contact.nationalAddress' | t }}: <bdi dir="ltr">{{ company.nationalAddress }}</bdi></span>
             <a [href]="company.mapUrl" target="_blank" rel="noopener" class="contact__map">{{ 'contact.openMap' | t }}</a>
           </dd>
         </div>

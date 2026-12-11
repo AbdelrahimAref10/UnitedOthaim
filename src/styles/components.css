@@ -88,13 +88,6 @@
 /* Photos: one soft grade for all imagery */
 .photo { position: relative; overflow: hidden; background: var(--inverse-bg); }
 .photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.88) contrast(1.03); }
-.photo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgb(20 27 45 / 0) 50%, rgb(20 27 45 / 0.45));
-  pointer-events: none;
-}
 
 /* Logo tile (client logos keep a light tile in both themes so they stay legible) */
 .logo-tile {
