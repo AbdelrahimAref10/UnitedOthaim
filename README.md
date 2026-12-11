@@ -1,59 +1,59 @@
-# UnitedOthaim
+# United Othaim — corporate website
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.5.
+Angular 21 (standalone, signals, zoneless) · Arabic first, English second · no CSS framework.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
+```powershell
+npm install
+npm start                    # http://localhost:4200
+npm run build                # production build in dist/
+npm run build:github-pages   # build for https://<user>.github.io/UnitedOthaim/
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Where things live
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+src/
+├─ styles/
+│  ├─ tokens.css          ← colors, fonts, sizes. Change the look here.
+│  ├─ base.css            ← resets and element defaults
+│  └─ components.css      ← shared pieces: .container, .section, .btn, .photo
+├─ assets/
+│  ├─ i18n/ar.json, en.json  ← every interface text, in both languages
+│  └─ images/                ← photos, client logos, team photos
+└─ app/
+   ├─ data/               ← content you will edit most
+   │  ├─ company.ts       ← phone, email, address, figures, leaders, client logo count
+   │  └─ sectors/         ← one file per sector (text, services, projects, clients)
+   ├─ core/
+   │  ├─ i18n/            ← language service + pipes: t, loc, num
+   │  └─ models/          ← content types
+   ├─ layout/             ← header, footer, nav links
+   ├─ shared/icon/        ← line icons (add new ones by name)
+   └─ pages/
+      ├─ home/            ← home page; each section in sections/<name>/
+      └─ sector/          ← /sectors/:id page, driven by data/sectors
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Common edits
 
-```bash
-ng generate --help
-```
+| To change… | Edit |
+|---|---|
+| Brand colors or fonts | `src/styles/tokens.css` |
+| A heading or button text | `src/assets/i18n/ar.json` and `en.json` |
+| Phone, email, address, figures, leaders | `src/app/data/company.ts` |
+| A sector's text, services or projects | `src/app/data/sectors/<sector>.ts` |
+| Add a sector | Create `data/sectors/<id>.ts`, then add it to `data/sectors/index.ts` |
+| Order of home page sections | `src/app/pages/home/home.page.ts` and `floors.ts` |
+| Default language | `DEFAULT_LANGUAGE` in `src/app/core/i18n/i18n.service.ts` |
 
-## Building
+### Text in templates
 
-To build the project run:
+- `{{ 'home.hero.title' | t }}`: text from the i18n JSON files
+- `{{ sector.name | loc }}`: a `{ en, ar }` value from the data files
+- `{{ 2024 | num }}`: Arabic-Indic digits in Arabic
 
-```bash
-ng build
-```
+### RTL in component styles
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Inside a component's CSS, write `:host-context([dir='rtl']) .thing { … }`, not `[dir='rtl'] .thing`.
+Angular scopes component styles, so the plain form never matches. Prefer logical properties
+(`margin-inline-start`, `inset-inline-end`) so most rules work in both directions without overrides.

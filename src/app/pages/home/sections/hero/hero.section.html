@@ -1,0 +1,38 @@
+<section id="top" class="hero">
+  <div class="hero__media" aria-hidden="true">
+    @for (slide of slides; track slide; let i = $index) {
+      <div class="hero__slide" [class.is-active]="current() === i">
+        <img [src]="slide" alt="" [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.loading]="i === 0 ? null : 'lazy'" />
+      </div>
+    }
+  </div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <p class="hero__brand">
+      <span class="hero__dot" aria-hidden="true"></span>
+      {{ 'brand' | t }}
+    </p>
+    <h1 class="hero__title">{{ 'home.hero.title' | t }}</h1>
+    <p class="hero__lead">{{ 'home.hero.lead' | t }}</p>
+    <div class="hero__actions">
+      <a routerLink="/" fragment="sectors" class="btn btn--primary">
+        {{ 'actions.exploreSectors' | t }}
+        <app-icon name="arrow" class="flip" />
+      </a>
+      <a [href]="company.profilePdf" class="btn btn--ghost" target="_blank" rel="noopener">
+        <app-icon name="download" />
+        {{ 'actions.downloadProfile' | t }}
+      </a>
+    </div>
+  </div>
+
+  <nav class="container hero__sectors" [attr.aria-label]="'home.hero.sectorsLabel' | t">
+    @for (sector of sectors; track sector.id) {
+      <a [routerLink]="['/sectors', sector.id]" class="hero__sector">
+        <span>{{ sector.name | loc }}</span>
+        <app-icon name="arrow" class="flip" />
+      </a>
+    }
+  </nav>
+</section>

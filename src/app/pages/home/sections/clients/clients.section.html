@@ -1,0 +1,21 @@
+<section id="clients" class="section section--alt clients">
+  <div class="container" reveal>
+    <p class="kicker">{{ 'home.clients.kicker' | t }}</p>
+    <h2 class="section-title">{{ 'home.clients.title' | t }}</h2>
+    <p class="section-lead">{{ 'home.clients.lead' | t: { count: (count | num) } }}</p>
+  </div>
+
+  <div class="marquee" reveal="fade" [revealDelay]="150">
+    @for (row of rows; track $index; let odd = $odd) {
+      <div class="marquee__track" [class.is-reverse]="odd">
+        @for (copy of [0, 1]; track copy) {
+          <ul class="marquee__group" [attr.aria-hidden]="copy === 1 ? 'true' : null">
+            @for (logo of row; track logo) {
+              <li class="marquee__logo"><img [src]="logo" alt="" loading="lazy" /></li>
+            }
+          </ul>
+        }
+      </div>
+    }
+  </div>
+</section>

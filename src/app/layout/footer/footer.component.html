@@ -1,0 +1,43 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <img src="assets/images/logo.png" alt="{{ 'brandShort' | t }}" width="220" height="74" loading="lazy" />
+      <p>{{ 'footer.about' | t }}</p>
+      <a [href]="company.profilePdf" target="_blank" rel="noopener" class="footer__profile">
+        <app-icon name="download" /> {{ 'actions.downloadProfile' | t }}
+      </a>
+    </div>
+
+    <nav class="footer__col" [attr.aria-label]="'footer.sectors' | t">
+      <h2>{{ 'footer.sectors' | t }}</h2>
+      <ul>
+        @for (sector of sectors; track sector.id) {
+          <li><a [routerLink]="['/sectors', sector.id]">{{ sector.name | loc }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <nav class="footer__col" [attr.aria-label]="'footer.company' | t">
+      <h2>{{ 'footer.company' | t }}</h2>
+      <ul>
+        @for (link of links; track link.fragment) {
+          <li><a routerLink="/" [fragment]="link.fragment">{{ link.key | t }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2>{{ 'footer.reach' | t }}</h2>
+      <ul class="footer__contact">
+        <li><app-icon name="phone" /><a [href]="'tel:' + company.phone" dir="ltr">{{ company.phone }}</a></li>
+        <li><app-icon name="mail" /><a [href]="'mailto:' + company.email">{{ company.email }}</a></li>
+        <li><app-icon name="pin" /><span>{{ company.address | loc }}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__base">
+    <p>© {{ year | num }} {{ 'brand' | t }}. {{ 'footer.rights' | t }}</p>
+    <a routerLink="/" fragment="top" class="footer__top">{{ 'nav.home' | t }} ↑</a>
+  </div>
+</footer>

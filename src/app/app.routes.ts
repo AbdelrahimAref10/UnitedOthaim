@@ -1,33 +1,10 @@
 import { Routes } from '@angular/router';
-import { HomePage } from './features/home/pages/home.page';
 
 export const routes: Routes = [
-  {
-    path: '',
-    component: HomePage
-  },
-  {
-    path: 'sectors',
-    loadChildren: () => import('./features/sectors/sectors.routes').then(m => m.sectorsRoutes)
-  },
-  {
-    path: 'about',
-    redirectTo: '/#about'
-  },
-  {
-    path: 'clients',
-    redirectTo: '/#clients'
-  },
-  {
-    path: 'team',
-    redirectTo: '/#team'
-  },
-  {
-    path: 'contact',
-    redirectTo: '/#contact'
-  },
-  {
-    path: '**',
-    redirectTo: ''
-  }
+  { path: '', loadComponent: () => import('./pages/home/home.page').then(m => m.HomePage) },
+  { path: 'sectors/:id', loadComponent: () => import('./pages/sector/sector.page').then(m => m.SectorPage) },
+  // Old links kept working
+  { path: 'sectors', redirectTo: '/', pathMatch: 'full' },
+  ...['about', 'clients', 'team', 'contact'].map(path => ({ path, redirectTo: '/' })),
+  { path: '**', redirectTo: '' },
 ];

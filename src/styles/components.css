@@ -1,0 +1,126 @@
+/* Shared building blocks. Section-specific styles live with each component. */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Sections */
+.section { padding-block: var(--section-y); }
+.section--alt { background: var(--bg-alt); }
+.section--inverse { background: var(--inverse-bg); color: var(--on-inverse); }
+
+.section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 4rem; }
+.section-head--center { flex-direction: column; align-items: center; text-align: center; }
+.section-head--center .section-lead { margin-inline: auto; }
+
+.section-title { font-size: var(--step-4); max-width: 22ch; }
+.section-lead { margin-top: 1rem; max-width: 56ch; font-size: var(--step-1); color: var(--text-muted); }
+.section-head .section-lead { margin-top: 0; max-width: 44ch; font-size: var(--step-0); }
+.section--inverse .section-lead { color: var(--on-inverse-muted); }
+
+/* Small label naming the section */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.kicker::before { content: ''; width: 1.75rem; height: 2px; border-radius: 2px; background: currentColor; }
+.section--inverse .kicker { color: var(--accent-on-inverse); }
+
+/* Buttons */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.125rem;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color var(--dur), color var(--dur), border-color var(--dur), transform var(--dur), box-shadow var(--dur);
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 24px -12px rgb(179 18 58 / 0.7); }
+.btn--primary:hover { background: var(--accent-hover); box-shadow: 0 14px 30px -12px rgb(179 18 58 / 0.8); }
+.btn--outline { border-color: var(--line-strong); color: var(--text); background: transparent; }
+.btn--outline:hover { border-color: var(--text); }
+.btn--ghost { border-color: rgb(255 255 255 / 0.35); color: var(--on-inverse); background: rgb(255 255 255 / 0.04); backdrop-filter: blur(6px); }
+.btn--ghost:hover { background: var(--white); color: var(--brand-night); border-color: var(--white); }
+.btn app-icon { font-size: 1.1em; transition: transform var(--dur) var(--ease-out); }
+.btn:hover app-icon.flip { transform: translateX(3px); }
+[dir='rtl'] .flip { transform: scaleX(-1); }
+[dir='rtl'] .btn:hover app-icon.flip { transform: scaleX(-1) translateX(3px); }
+
+/* Card */
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  transition: border-color 0.3s, box-shadow 0.4s var(--ease-out), transform 0.4s var(--ease-out), background-color 0.35s;
+}
+.card--hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: transparent; }
+
+/* Round icon badge */
+.icon-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 1.3rem;
+}
+
+/* Photos: one soft grade for all imagery */
+.photo { position: relative; overflow: hidden; background: var(--inverse-bg); }
+.photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.88) contrast(1.03); }
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(20 27 45 / 0) 50%, rgb(20 27 45 / 0.45));
+  pointer-events: none;
+}
+
+/* Logo tile (client logos keep a light tile in both themes so they stay legible) */
+.logo-tile {
+  position: relative;
+  height: 6.5rem;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--line);
+}
+.logo-tile img {
+  position: absolute;
+  inset: 1.1rem;
+  width: calc(100% - 2.2rem);
+  height: calc(100% - 2.2rem);
+  object-fit: contain;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Leave room for the home page floor rail where it would overlap content */
+@media (min-width: 1101px) and (max-width: 1540px) {
+  .has-rail .container { padding-inline-end: 6rem; }
+}

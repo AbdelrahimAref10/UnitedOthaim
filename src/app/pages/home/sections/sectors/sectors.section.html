@@ -1,0 +1,41 @@
+<section id="sectors" class="section section--alt">
+  <div class="container">
+    <header class="section-head">
+      <div reveal>
+        <p class="kicker">{{ 'home.sectors.kicker' | t }}</p>
+        <h2 class="section-title">{{ 'home.sectors.title' | t }}</h2>
+      </div>
+      <p class="section-lead" reveal [revealDelay]="120">{{ 'home.sectors.lead' | t }}</p>
+    </header>
+
+    <div class="sectors__body">
+      <ul class="sectors__list">
+        @for (sector of sectors; track sector.id; let i = $index) {
+          <li reveal [revealDelay]="i * 100">
+            <a [routerLink]="['/sectors', sector.id]" class="sector-row" [class.is-active]="active() === i"
+               (mouseenter)="active.set(i)" (focus)="active.set(i)">
+              <span class="sector-row__photo photo"><img [src]="sector.cover" alt="" loading="lazy" /></span>
+              <span class="sector-row__text">
+                <span class="sector-row__name">{{ sector.name | loc }}</span>
+                <span class="sector-row__summary">{{ sector.summary | loc }}</span>
+                @if (sector.projects.length) {
+                  <span class="sector-row__meta">{{ 'sector.projectsCount' | t: { count: (sector.projects.length | num) } }}</span>
+                }
+              </span>
+              <span class="sector-row__go"><app-icon name="arrow" class="flip" /></span>
+            </a>
+          </li>
+        }
+      </ul>
+
+      <div class="sectors__preview" aria-hidden="true" reveal="scale" [revealDelay]="200">
+        @for (sector of sectors; track sector.id; let i = $index) {
+          <div class="sectors__frame photo" [class.is-visible]="active() === i">
+            <img [src]="sector.cover" alt="" loading="lazy" />
+            <span class="sectors__caption">{{ sector.name | loc }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

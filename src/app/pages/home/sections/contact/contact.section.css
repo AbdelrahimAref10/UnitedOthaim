@@ -1,0 +1,65 @@
+.contact {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: start;
+}
+
+.contact__details { display: grid; gap: 1.75rem; margin: 3rem 0 0; }
+.contact__details dt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--step--1);
+  color: var(--on-inverse-muted);
+}
+.contact__details dt app-icon { color: var(--accent-on-inverse); font-size: 1.1rem; }
+.contact__details dd { margin: 0.35rem 0 0; font-size: var(--step-1); color: var(--on-inverse); }
+.contact__details a:hover { color: #ff8ba3; }
+.contact__map {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: var(--step--1);
+  color: var(--on-inverse-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.6);
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.field { display: grid; gap: 0.4rem; align-content: start; }
+.field label { font-size: var(--step--1); font-weight: 600; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  transition: border-color var(--dur), box-shadow var(--dur);
+}
+:host-context([dir='rtl']) .field input[dir='ltr'] { text-align: right; }
+.field textarea { resize: vertical; }
+.field :is(input, select, textarea):hover { border-color: var(--line-strong); }
+.field :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--accent-text);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.field [aria-invalid='true'] { border-color: var(--accent-text); }
+.field__error { font-size: var(--step--1); color: var(--accent-text); }
+
+.contact-form__submit { justify-self: start; }
+.contact-form__note { font-size: var(--step--1); color: var(--text-muted); }
+
+@media (max-width: 960px) { .contact { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .field-row { grid-template-columns: 1fr; } }

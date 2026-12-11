@@ -1,0 +1,51 @@
+<section id="why" class="section">
+  <div class="container">
+    <header class="section-head">
+      <div reveal>
+        <p class="kicker">{{ 'home.why.kicker' | t }}</p>
+        <h2 class="section-title">{{ 'home.why.title' | t }}</h2>
+      </div>
+      <p class="section-lead" reveal [revealDelay]="120">{{ 'home.why.lead' | t }}</p>
+    </header>
+
+    <div class="bento">
+      <!-- Experience -->
+      <article class="tile tile--feature" reveal="scale" (pointermove)="spot($event)">
+        <img class="tile__photo" src="assets/images/services/contracting2.jpg" alt="" loading="lazy" />
+        <div class="tile__feature-top">
+          <span class="tile__big"><span [countUp]="years"></span><em>+</em></span>
+          <span class="tile__since">{{ 'home.why.since' | t }}</span>
+        </div>
+        <div>
+          <h3>{{ 'home.why.f1.title' | t }}</h3>
+          <p>{{ 'home.why.f1.text' | t }}</p>
+        </div>
+      </article>
+
+      <!-- Classification -->
+      <article class="tile tile--accent" reveal="scale" [revealDelay]="100" (pointermove)="spot($event)">
+        <span class="tile__seal" aria-hidden="true"><app-icon name="award" /></span>
+        <h3>{{ 'home.why.f3.title' | t }}</h3>
+        <p>{{ 'home.why.f3.text' | t }}</p>
+      </article>
+
+      <!-- Sectors -->
+      <article class="tile" reveal="scale" [revealDelay]="180" (pointermove)="spot($event)">
+        <span class="icon-badge"><app-icon name="layers" /></span>
+        <h3>{{ 'home.why.f2.title' | t }}</h3>
+        <p>{{ 'home.why.f2.text' | t }}</p>
+        <ul class="tile__chips">
+          @for (s of sectors; track s.id) { <li>{{ s.name | loc }}</li> }
+        </ul>
+      </article>
+
+      @for (item of small; track item.key; let i = $index) {
+        <article class="tile" reveal="scale" [revealDelay]="240 + i * 80" (pointermove)="spot($event)">
+          <span class="icon-badge"><app-icon [name]="item.icon" /></span>
+          <h3>{{ 'home.why.' + item.key + '.title' | t }}</h3>
+          <p>{{ 'home.why.' + item.key + '.text' | t }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

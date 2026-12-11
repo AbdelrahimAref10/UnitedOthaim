@@ -1,0 +1,222 @@
+{
+  "brand": "Abdullah Abdulkarim Al Othaim United Company",
+  "brandShort": "United Othaim",
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "sectors": "Sectors",
+    "figures": "Our record",
+    "why": "Why us",
+    "clients": "Clients",
+    "leadership": "Leadership",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close menu",
+    "switchLang": "العربية",
+    "switchLangLabel": "Switch to Arabic",
+    "skip": "Skip to content",
+    "floors": "Page sections",
+    "floor": "Floor",
+    "projects": "Projects",
+    "process": "How we work",
+    "themeDark": "Switch to dark mode",
+    "themeLight": "Switch to light mode",
+    "cta": "Get in touch"
+  },
+  "actions": {
+    "contact": "Contact us",
+    "exploreSectors": "Explore our sectors",
+    "viewSector": "View sector",
+    "downloadProfile": "Download company profile",
+    "showAllProjects": "Show all {count} projects",
+    "showFewer": "Show fewer projects",
+    "backHome": "Back to home",
+    "call": "Call us",
+    "viewProjects": "View projects"
+  },
+  "home": {
+    "hero": {
+      "title": "Building, lifting and investing in the Kingdom since 1994.",
+      "lead": "A Saudi group delivering contracting, elevators, investment and technology consulting to the public and private sectors.",
+      "sectorsLabel": "Our sectors"
+    },
+    "about": {
+      "title": "Three decades of building the Kingdom",
+      "body": "We began in 1994 as a trading establishment with a commercial complex for household appliances and equipment. Its success led us into specialised trade, manufacturing, contracting and elevators, and the establishment became Abdullah Abdulkarim Al Othaim United Company.",
+      "timelineLabel": "Milestones",
+      "m1": "Founded in Riyadh as a trading establishment with a household appliances complex.",
+      "m2": "Elevator sector established to keep pace with the Kingdom's urban growth.",
+      "m3": "Four core sectors serving government entities, private companies and individuals.",
+      "today": "Today",
+      "valuesTitle": "What we stand on",
+      "values": {
+        "excellence": {
+          "title": "Excellence",
+          "text": "The highest standard in every project, large or small."
+        },
+        "innovation": {
+          "title": "Innovation",
+          "text": "New technology and better methods where they serve the client."
+        },
+        "integrity": {
+          "title": "Integrity",
+          "text": "Honest, transparent dealings with every partner."
+        },
+        "sustainability": {
+          "title": "Sustainability",
+          "text": "Steady growth that respects people and the environment."
+        }
+      },
+      "kicker": "About us",
+      "badge": "Years of experience",
+      "cta": "Explore our sectors",
+      "journeyTitle": "Our journey",
+      "pause": "Pause",
+      "play": "Play",
+      "m1Title": "The beginning",
+      "m2Title": "Into elevators",
+      "m3Title": "A diversified group",
+      "missionTitle": "Our mission",
+      "missionText": "To provide exceptional services and products across all our sectors while maintaining the highest standards of quality and customer satisfaction.",
+      "visionTitle": "Our vision",
+      "visionText": "To be the partner of choice for government and private clients across the Kingdom, in every sector we work in."
+    },
+    "sectors": {
+      "title": "Four sectors, one standard",
+      "lead": "Each sector has its own team and record. All of them answer to the same commitment to quality and delivery.",
+      "kicker": "Our sectors"
+    },
+    "figures": {
+      "kicker": "Our record",
+      "title": "Three decades, measured in results",
+      "lead": "What our work across the public and private sectors of the Kingdom adds up to."
+    },
+    "why": {
+      "title": "Why clients choose us",
+      "lead": "Government entities and private companies have trusted us with work that has to be done right the first time.",
+      "f1": {
+        "title": "Three decades of proven work",
+        "text": "Over 30 years in the Saudi market, with hundreds of completed projects and thousands of clients across the Kingdom."
+      },
+      "f2": {
+        "title": "Several sectors under one partner",
+        "text": "Elevators, contracting, investment and IT consulting from one accountable company."
+      },
+      "f3": {
+        "title": "First-Class classification",
+        "text": "Our contracting sector holds a First-Class classification, and we partner with leading international manufacturers."
+      },
+      "f4": {
+        "title": "Modern methods",
+        "text": "Current technology and proven methods for efficient, sustainable and cost-effective results."
+      },
+      "kicker": "Why us",
+      "f5": {
+        "title": "Trusted on sensitive sites",
+        "text": "Ministries, universities, royal and military facilities rely on our teams."
+      },
+      "f6": {
+        "title": "Support after handover",
+        "text": "Dedicated maintenance and spare parts divisions keep systems running."
+      },
+      "since": "in the Saudi market since 1994"
+    },
+    "clients": {
+      "title": "Trusted by leading organisations",
+      "lead": "{count} government and private organisations have worked with us.",
+      "kicker": "Our clients"
+    },
+    "leadership": {
+      "title": "Leadership",
+      "kicker": "Our leadership"
+    },
+    "contact": {
+      "title": "Let's talk about your project",
+      "lead": "Tell us what you need and the right sector team will get back to you.",
+      "kicker": "Contact us"
+    },
+    "projects": {
+      "kicker": "Selected work",
+      "title": "Projects across the Kingdom",
+      "lead": "A sample of work delivered for ministries, universities, hospitals and private developers.",
+      "all": "All sectors",
+      "more": "See all sector projects"
+    },
+    "process": {
+      "kicker": "How we work",
+      "title": "From first meeting to handover",
+      "lead": "The same disciplined path on every project, whatever the sector.",
+      "s1": {
+        "title": "Understand the need",
+        "text": "We study the site, the requirements and the constraints with your team."
+      },
+      "s2": {
+        "title": "Plan and price",
+        "text": "A clear scope, schedule and cost before any work starts."
+      },
+      "s3": {
+        "title": "Deliver",
+        "text": "Qualified teams and approved suppliers execute to specification and on schedule."
+      },
+      "s4": {
+        "title": "Maintain and support",
+        "text": "Maintenance, spare parts and after-sales support long after handover."
+      }
+    },
+    "cta": {
+      "title": "Have a project in mind?",
+      "text": "Tell us about it and we'll connect you with the right sector team."
+    }
+  },
+  "contact": {
+    "address": "Address",
+    "phone": "Phone",
+    "fax": "Fax",
+    "email": "Email",
+    "openMap": "Open in Maps",
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "sector": "Sector",
+      "sectorAny": "General enquiry",
+      "message": "How can we help?",
+      "submit": "Send message",
+      "note": "This opens your email app with your message ready to send to {email}.",
+      "required": "Enter your {field}.",
+      "invalidEmail": "Enter an email address like name@company.com.",
+      "sent": "Your email app is open with the message. Send it from there to reach us."
+    }
+  },
+  "sector": {
+    "breadcrumb": "Sectors",
+    "services": "What we do",
+    "projects": "Selected projects",
+    "projectsCount": "{count} projects",
+    "strengths": "What sets this sector apart",
+    "clients": "Clients of this sector",
+    "next": "Next project",
+    "ctaTitle": "Planning a project with our {sector}?",
+    "ctaText": "Our team will review your requirements and reply with the next steps.",
+    "overview": "Overview",
+    "facts": {
+      "projects": "Projects",
+      "clients": "Clients",
+      "services": "Services"
+    },
+    "other": "Explore other sectors",
+    "close": "Close",
+    "prev": "Previous project",
+    "openProject": "View project details",
+    "sections": "On this page",
+    "servicesTitle": "Complete solutions for your needs",
+    "strengthsTitle": "Why clients choose this sector"
+  },
+  "footer": {
+    "about": "A Saudi group working across contracting, elevators, investment and technology consulting since 1994.",
+    "sectors": "Sectors",
+    "company": "Company",
+    "reach": "Reach us",
+    "rights": "All rights reserved."
+  }
+}

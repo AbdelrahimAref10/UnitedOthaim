@@ -1,0 +1,221 @@
+@for (s of sector() ? [sector()!] : []; track s.id) {
+  <!-- ============ Hero ============ -->
+  <section class="s-hero">
+    <img class="s-hero__bg" [src]="s.cover" alt="" fetchpriority="high" />
+    <div class="container s-hero__inner">
+      <nav class="s-crumbs" aria-label="Breadcrumb">
+        <a routerLink="/">{{ 'nav.home' | t }}</a>
+        <app-icon name="chevron" class="flip" />
+        <a routerLink="/" fragment="sectors">{{ 'sector.breadcrumb' | t }}</a>
+        <app-icon name="chevron" class="flip" />
+        <span aria-current="page">{{ s.name | loc }}</span>
+      </nav>
+
+      <h1 class="s-hero__title">{{ s.name | loc }}</h1>
+      <p class="s-hero__summary">{{ s.servicesIntro | loc }}</p>
+
+      <div class="s-hero__actions">
+        <a routerLink="/" fragment="contact" class="btn btn--primary">
+          {{ 'actions.contact' | t }}
+          <app-icon name="arrow" class="flip" />
+        </a>
+        @if (s.projects.length) {
+          <a [routerLink]="[]" fragment="projects" class="btn btn--ghost">{{ 'actions.viewProjects' | t }}</a>
+        }
+      </div>
+
+      <ul class="s-facts">
+        @if (s.projects.length) {
+          <li><strong [countUp]="s.projects.length"></strong><span>{{ 'sector.facts.projects' | t }}</span></li>
+        }
+        @if (s.clients.length) {
+          <li><strong [countUp]="s.clients.length" suffix="+"></strong><span>{{ 'sector.facts.clients' | t }}</span></li>
+        }
+        <li><strong [countUp]="s.services.length"></strong><span>{{ 'sector.facts.services' | t }}</span></li>
+      </ul>
+    </div>
+
+    <nav class="container s-switch" [attr.aria-label]="'footer.sectors' | t">
+      @for (item of sectors; track item.id) {
+        <a [routerLink]="['/sectors', item.id]" class="s-switch__tab" [class.is-current]="item.id === s.id"
+           [attr.aria-current]="item.id === s.id ? 'page' : null">{{ item.name | loc }}</a>
+      }
+    </nav>
+  </section>
+
+  <!-- ============ In-page navigation ============ -->
+  <nav class="s-subnav" [attr.aria-label]="'sector.sections' | t">
+    <div class="container s-subnav__inner">
+      @for (a of anchors(); track a.id) {
+        <a [routerLink]="[]" [fragment]="a.id" class="s-subnav__link" [class.is-active]="activeAnchor() === a.id">{{ a.key | t }}</a>
+      }
+    </div>
+  </nav>
+
+  <!-- ============ Overview ============ -->
+  <section id="overview" class="section">
+    <div class="container s-overview">
+      <div reveal>
+        <p class="kicker">{{ 'sector.overview' | t }}</p>
+        <h2 class="section-title">{{ s.summary | loc }}</h2>
+        <p class="s-overview__text">{{ s.intro | loc }}</p>
+      </div>
+      <div class="s-overview__media" reveal="scale" [revealDelay]="150">
+        <div class="photo s-overview__main"><img [src]="s.cover" alt="" loading="lazy" /></div>
+        @if (s.gallery.length) {
+          <div class="s-overview__thumbs">
+            @for (image of s.gallery; track image) {
+              <div class="photo"><img [src]="image" alt="" loading="lazy" /></div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Services ============ -->
+  <section id="services" class="section section--alt">
+    <div class="container">
+      <header class="section-head" reveal>
+        <div>
+          <p class="kicker">{{ 'sector.services' | t }}</p>
+          <h2 class="section-title">{{ 'sector.servicesTitle' | t }}</h2>
+        </div>
+      </header>
+      <ul class="s-services">
+        @for (service of s.services; track service.title.en; let i = $index) {
+          <li class="s-service card card--hover" reveal [revealDelay]="i * 90">
+            <span class="icon-badge"><app-icon [name]="serviceIcons[i % serviceIcons.length]" /></span>
+            <h3>{{ service.title | loc }}</h3>
+            <p>{{ service.description | loc }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Projects ============ -->
+  @if (s.projects.length) {
+    <section id="projects" class="section">
+      <div class="container">
+        <header class="section-head" reveal>
+          <div>
+            <p class="kicker">{{ 'sector.projects' | t }}</p>
+            <h2 class="section-title">{{ 'sector.projectsCount' | t: { count: (s.projects.length | num) } }}</h2>
+          </div>
+        </header>
+        <ul class="s-projects" [class.is-logos]="s.projectImageFit === 'contain'">
+          @for (project of projects(); track $index; let i = $index) {
+            <li class="s-project" [style.--i]="i % 9">
+              <button type="button" class="s-project__btn" (click)="open(i)" [attr.aria-label]="('sector.openProject' | t) + ': ' + (project.title | loc)">
+                <div class="s-project__img">
+                  <img [src]="project.image" alt="" loading="lazy" />
+                  <span class="s-project__zoom"><app-icon name="expand" /></span>
+                </div>
+                <div class="s-project__body">
+                  <h3>{{ project.title | loc }}</h3>
+                  <p>{{ project.description | loc }}</p>
+                </div>
+              </button>
+            </li>
+          }
+        </ul>
+        @if (hasMoreProjects()) {
+          <div class="s-projects__more">
+            <button type="button" class="btn btn--outline" (click)="showAll.set(!showAll())" [attr.aria-expanded]="showAll()">
+              {{ showAll() ? ('actions.showFewer' | t) : ('actions.showAllProjects' | t: { count: (s.projects.length | num) }) }}
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- ============ Strengths ============ -->
+  <section id="strengths" class="section section--inverse s-strengths-wrap">
+    <div class="container">
+      <header class="section-head" reveal>
+        <div>
+          <p class="kicker">{{ 'sector.strengths' | t }}</p>
+          <h2 class="section-title">{{ 'sector.strengthsTitle' | t }}</h2>
+        </div>
+      </header>
+      <ul class="s-strengths">
+        @for (item of s.strengths; track item.title.en; let i = $index) {
+          <li class="s-strength" reveal="scale" [revealDelay]="i * 100">
+            <span class="s-strength__icon"><app-icon [name]="item.icon" /></span>
+            <h3>{{ item.title | loc }}</h3>
+            <p>{{ item.description | loc }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Clients ============ -->
+  @if (clientLogos().length) {
+    <section id="sector-clients" class="section section--alt">
+      <div class="container">
+        <header class="section-head" reveal>
+          <div>
+            <p class="kicker">{{ 'sector.clients' | t }}</p>
+            <h2 class="section-title">{{ 'home.clients.title' | t }}</h2>
+          </div>
+        </header>
+        <ul class="s-clients">
+          @for (logo of clientLogos(); track logo; let i = $index) {
+            <li class="logo-tile" reveal="fade" [revealDelay]="i * 50"><img [src]="logo" alt="" loading="lazy" /></li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
+  <!-- ============ Other sectors ============ -->
+  <section class="section">
+    <div class="container">
+      <h2 class="s-other__title" reveal>{{ 'sector.other' | t }}</h2>
+      <ul class="s-other">
+        @for (item of others(); track item.id; let i = $index) {
+          <li reveal [revealDelay]="i * 100">
+            <a [routerLink]="['/sectors', item.id]" class="s-other__card">
+              <img [src]="item.cover" alt="" loading="lazy" />
+              <span class="s-other__name">{{ item.name | loc }}</span>
+              <span class="s-other__go"><app-icon name="arrow" class="flip" /></span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <app-cta-band [title]="'sector.ctaTitle' | t: { sector: (s.name | loc) }" />
+
+  <!-- ============ Project viewer ============ -->
+  <dialog #viewer class="viewer" (close)="viewing.set(null)" (keydown)="onDialogKey($event)" (click)="onDialogClick($event)"
+          [attr.aria-label]="viewed() ? (viewed()!.title | loc) : null">
+    @if (viewed(); as p) {
+      <div class="viewer__panel">
+        <div class="viewer__img" [class.is-logo]="s.projectImageFit === 'contain'">
+          @for (img of [p.image]; track img) { <img [src]="img" alt="" /> }
+        </div>
+        <div class="viewer__body">
+          <p class="viewer__count">{{ (viewing()! + 1) | num }} / {{ s.projects.length | num }}</p>
+          <h3>{{ p.title | loc }}</h3>
+          <p>{{ p.description | loc }}</p>
+          <div class="viewer__nav">
+            <button type="button" class="viewer__btn" (click)="step(-1)" [attr.aria-label]="'sector.prev' | t">
+              <span class="viewer__prev"><app-icon name="chevron" class="flip" /></span>
+            </button>
+            <button type="button" class="viewer__btn" (click)="step(1)" [attr.aria-label]="'sector.next' | t">
+              <app-icon name="chevron" class="flip" />
+            </button>
+          </div>
+        </div>
+        <button type="button" class="viewer__close" (click)="close()" [attr.aria-label]="'sector.close' | t">
+          <app-icon name="close" />
+        </button>
+      </div>
+    }
+  </dialog>
+}

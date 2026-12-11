@@ -1,0 +1,41 @@
+<header class="header" [class.is-scrolled]="scrolled()" [class.is-over]="overHero()">
+  <div class="container header__bar">
+    <a routerLink="/" class="header__logo" [attr.aria-label]="'brandShort' | t">
+      <img src="assets/images/logo.png" alt="" width="220" height="74" />
+    </a>
+
+    <nav class="header__nav" [attr.aria-label]="'nav.menu' | t">
+      @for (link of links; track link.fragment) {
+        <a routerLink="/" [fragment]="link.fragment" class="header__link">{{ link.key | t }}</a>
+      }
+    </nav>
+
+    <div class="header__actions">
+      <button type="button" class="icon-btn" (click)="theme.toggle()"
+              [attr.aria-label]="(theme.theme() === 'dark' ? 'nav.themeLight' : 'nav.themeDark') | t"
+              [attr.title]="(theme.theme() === 'dark' ? 'nav.themeLight' : 'nav.themeDark') | t">
+        <app-icon [name]="theme.theme() === 'dark' ? 'sun' : 'moon'" />
+      </button>
+      <button type="button" class="header__lang" (click)="i18n.toggle()" [attr.aria-label]="'nav.switchLangLabel' | t"
+              [attr.lang]="i18n.lang() === 'ar' ? 'en' : 'ar'">
+        <app-icon name="globe" />
+        <span>{{ 'nav.switchLang' | t }}</span>
+      </button>
+      <a routerLink="/" fragment="contact" class="btn btn--primary header__cta">{{ 'nav.cta' | t }}</a>
+      <button type="button" class="icon-btn header__toggle" (click)="menuOpen.set(!menuOpen())"
+              [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu"
+              [attr.aria-label]="(menuOpen() ? 'nav.close' : 'nav.menu') | t">
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="menu" [class.is-open]="menuOpen()" [attr.inert]="menuOpen() ? null : ''">
+    <nav class="container menu__nav">
+      @for (link of links; track link.fragment; let i = $index) {
+        <a routerLink="/" [fragment]="link.fragment" class="menu__link" [style.--i]="i" (click)="menuOpen.set(false)">{{ link.key | t }}</a>
+      }
+      <a routerLink="/" fragment="contact" class="btn btn--primary menu__cta" (click)="menuOpen.set(false)">{{ 'nav.cta' | t }}</a>
+    </nav>
+  </div>
+</header>

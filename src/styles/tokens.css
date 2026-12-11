@@ -1,0 +1,95 @@
+/*
+ * Design tokens — the single place to change the look of the site.
+ * Brand: crimson mark + night-navy wordmark from the United Othaim logo.
+ *
+ * Components use only the SEMANTIC tokens (--bg, --text, --accent…), never raw brand values,
+ * so light and dark themes switch by changing this file alone.
+ */
+
+:root {
+  /* Brand (raw) */
+  --brand-crimson: #b3123a;
+  --brand-crimson-deep: #8c0e2d;
+  --brand-pink: #ff5d7d;
+  --brand-night: #141b2d;
+  --white: #ffffff;
+
+  /* Type */
+  --font-display: 'Archivo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-number: 'Archivo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --step--2: 0.8125rem;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-3: clamp(1.5rem, 1.2rem + 1.1vw, 2rem);
+  --step-4: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  --step-5: clamp(2.375rem, 1.5rem + 3.4vw, 4.25rem);
+
+  /* Space & layout */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --container: 80rem;
+  --section-y: clamp(4.5rem, 9vw, 7.5rem);
+  --header-h: 4.5rem;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+
+  /* ---------- Light theme (default) ---------- */
+  color-scheme: light;
+  --bg: #ffffff;                 /* page */
+  --bg-alt: #f4f5f7;             /* alternating sections */
+  --surface: #ffffff;            /* cards on any background */
+  --surface-2: #f4f5f7;          /* inputs, wells, nested surfaces */
+  --text: #141b2d;
+  --text-muted: #586073;
+  --line: #e3e6eb;
+  --line-strong: #c9ced8;
+  --accent: var(--brand-crimson);           /* buttons, fills */
+  --accent-hover: var(--brand-crimson-deep);
+  --accent-text: var(--brand-crimson);      /* crimson used as text/icons on --bg */
+  --accent-soft: #fbe9ed;                   /* tinted backgrounds */
+  --on-accent: #ffffff;
+  --header-bg: rgb(255 255 255 / 0.85);
+  --logo-filter: none;
+  --shadow-soft: 0 1px 2px rgb(20 27 45 / 0.04), 0 12px 32px -12px rgb(20 27 45 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(20 27 45 / 0.05), 0 28px 60px -20px rgb(20 27 45 / 0.28);
+
+  /* Always-dark sections (hero, figures, contact) */
+  --inverse-bg: #141b2d;
+  --inverse-surface: rgb(255 255 255 / 0.06);
+  --on-inverse: #ffffff;
+  --on-inverse-muted: #a9b0bf;
+  --line-inverse: rgb(255 255 255 / 0.12);
+  --accent-on-inverse: #ff6b88;
+}
+
+/* ---------- Dark theme ---------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b101c;
+  --bg-alt: #101626;
+  --surface: #151c2e;
+  --surface-2: #1b2338;
+  --text: #e8ebf2;
+  --text-muted: #9aa3b6;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --accent: #c8173f;
+  --accent-hover: #e01f4b;
+  --accent-text: #ff6b88;
+  --accent-soft: rgb(200 23 63 / 0.16);
+  --header-bg: rgb(11 16 28 / 0.82);
+  --logo-filter: brightness(0) invert(1);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 60px -20px rgb(0 0 0 / 0.75);
+
+  --inverse-bg: #111830;
+  --inverse-surface: rgb(255 255 255 / 0.05);
+}

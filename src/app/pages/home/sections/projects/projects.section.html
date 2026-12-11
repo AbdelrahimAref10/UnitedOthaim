@@ -1,0 +1,37 @@
+<section id="projects" class="section">
+  <div class="container">
+    <header class="section-head">
+      <div reveal>
+        <p class="kicker">{{ 'home.projects.kicker' | t }}</p>
+        <h2 class="section-title">{{ 'home.projects.title' | t }}</h2>
+      </div>
+      <p class="section-lead" reveal [revealDelay]="120">{{ 'home.projects.lead' | t }}</p>
+    </header>
+
+    <div class="filters" role="group" [attr.aria-label]="'nav.projects' | t" reveal [revealDelay]="160">
+      <button type="button" class="filter" [class.is-active]="filter() === 'all'" [attr.aria-pressed]="filter() === 'all'"
+              (click)="filter.set('all')">{{ 'home.projects.all' | t }}</button>
+      @for (tab of tabs; track tab.id) {
+        <button type="button" class="filter" [class.is-active]="filter() === tab.id" [attr.aria-pressed]="filter() === tab.id"
+                (click)="filter.set(tab.id)">{{ tab.name | loc }}</button>
+      }
+    </div>
+
+    <ul class="grid" aria-live="polite">
+      @for (item of items(); track filter() + $index; let i = $index) {
+        <li class="project" [style.--i]="i">
+          <a [routerLink]="['/sectors', item.sector.id]" fragment="projects" class="project__link">
+            <div class="project__img" [class.is-logo]="item.sector.projectImageFit === 'contain'">
+              <img [src]="item.project.image" alt="" loading="lazy" />
+            </div>
+            <div class="project__body">
+              <span class="project__sector">{{ item.sector.name | loc }}</span>
+              <h3>{{ item.project.title | loc }}</h3>
+            </div>
+            <span class="project__go"><app-icon name="arrow" class="flip" /></span>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

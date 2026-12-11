@@ -1,0 +1,101 @@
+<section id="about" class="section about">
+  <div class="container">
+    <div class="about__grid">
+      <!-- Photo collage -->
+      <div class="collage">
+        <div class="collage__main photo" reveal="wipe">
+          <img src="assets/images/hero-slide-3.jpg" alt="" loading="lazy" />
+        </div>
+        <div class="collage__side photo" reveal="scale" [revealDelay]="350">
+          <img src="assets/images/hero-slide-2.jpg" alt="" loading="lazy" />
+        </div>
+        <div class="collage__badge" reveal [revealDelay]="550">
+          <span class="collage__years"><span [countUp]="years"></span><em>+</em></span>
+          <span class="collage__badge-text">{{ 'home.about.badge' | t }}</span>
+        </div>
+        <span class="collage__dots" aria-hidden="true"></span>
+      </div>
+
+      <!-- Story -->
+      <div class="about__text">
+        <div reveal>
+          <p class="kicker">{{ 'home.about.kicker' | t }}</p>
+          <h2 class="section-title">{{ 'home.about.title' | t }}</h2>
+        </div>
+        <p class="about__body" reveal [revealDelay]="100">{{ 'home.about.body' | t }}</p>
+
+        <div class="mv">
+          <article class="mv__card card" reveal [revealDelay]="180">
+            <span class="icon-badge"><app-icon name="target" /></span>
+            <h3>{{ 'home.about.missionTitle' | t }}</h3>
+            <p>{{ 'home.about.missionText' | t }}</p>
+          </article>
+          <article class="mv__card card" reveal [revealDelay]="260">
+            <span class="icon-badge"><app-icon name="eye" /></span>
+            <h3>{{ 'home.about.visionTitle' | t }}</h3>
+            <p>{{ 'home.about.visionText' | t }}</p>
+          </article>
+        </div>
+
+        <ul class="values" reveal [revealDelay]="340" [attr.aria-label]="'home.about.valuesTitle' | t">
+          @for (value of values; track value.key) {
+            <li class="value" [title]="'home.about.values.' + value.key + '.text' | t">
+              <app-icon [name]="value.icon" />
+              {{ 'home.about.values.' + value.key + '.title' | t }}
+            </li>
+          }
+        </ul>
+
+        <div class="about__actions" reveal [revealDelay]="420">
+          <a routerLink="/" fragment="sectors" class="btn btn--primary">
+            {{ 'home.about.cta' | t }}
+            <app-icon name="arrow" class="flip" />
+          </a>
+          <a [href]="company.profilePdf" target="_blank" rel="noopener" class="btn btn--outline">
+            <app-icon name="download" />
+            {{ 'actions.downloadProfile' | t }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Journey -->
+    <div class="journey" reveal="scale"
+         (mouseenter)="paused.set(true)" (mouseleave)="paused.set(false)"
+         (focusin)="paused.set(true)" (focusout)="paused.set(false)">
+      @for (m of milestones; track m.text; let i = $index) {
+        <div class="journey__bg" [class.is-active]="active() === i" aria-hidden="true">
+          <img [src]="m.image" alt="" loading="lazy" />
+        </div>
+      }
+
+      <div class="journey__stage" aria-live="polite">
+        <p class="journey__label">{{ 'home.about.journeyTitle' | t }}</p>
+        @for (m of [current()]; track m.text) {
+          <div class="journey__slide">
+            <span class="journey__year">{{ m.year ? (m.year | num) : ('home.about.today' | t) }}</span>
+            <h3 class="journey__title">{{ m.title | t }}</h3>
+            <p class="journey__text">{{ m.text | t }}</p>
+          </div>
+        }
+      </div>
+
+      <ol class="journey__steps" [attr.aria-label]="'home.about.timelineLabel' | t">
+        @for (m of milestones; track m.text; let i = $index) {
+          <li>
+            <button type="button" class="journey__step" [class.is-active]="active() === i" [class.is-done]="i < active()"
+                    (click)="select(i)" [attr.aria-current]="active() === i ? 'step' : null">
+              <span class="journey__step-year">{{ m.year ? (m.year | num) : ('home.about.today' | t) }}</span>
+              <span class="journey__step-title">{{ m.title | t }}</span>
+              <span class="journey__progress" aria-hidden="true">
+                @if (active() === i && autoplay) {
+                  <span class="journey__fill" [class.is-paused]="paused()" (animationend)="next()"></span>
+                }
+              </span>
+            </button>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

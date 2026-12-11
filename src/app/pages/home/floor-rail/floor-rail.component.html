@@ -1,0 +1,17 @@
+<nav class="rail" [attr.aria-label]="'nav.floors' | t">
+  <div class="rail__display" aria-hidden="true">
+    <span class="rail__arrow" [class.is-down]="direction() === 'down'">▲</span>
+    <span class="rail__number">{{ floors[current()].label }}</span>
+  </div>
+  <ol class="rail__floors">
+    @for (floor of floors; track floor.id; let i = $index) {
+      <li>
+        <a routerLink="/" [fragment]="floor.id" class="rail__floor" [class.is-current]="i === current()"
+           [attr.aria-current]="i === current() ? 'location' : null">
+          <span class="rail__label">{{ floor.key | t }}</span>
+          <span class="rail__key">{{ floor.label }}</span>
+        </a>
+      </li>
+    }
+  </ol>
+</nav>

@@ -1,50 +1,31 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
-import { HeaderComponent } from './shared/components/header/header.component';
-import { FooterComponent } from './shared/components/footer/footer.component';
-import { SmoothScrollService } from './core/services/smooth-scroll.service';
-import { filter } from 'rxjs';
+import { Component, inject } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { HeaderComponent } from './layout/header/header.component';
+import { FooterComponent } from './layout/footer/footer.component';
+import { TranslatePipe } from './core/i18n/i18n.pipes';
+import { I18nService } from './core/i18n/i18n.service';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [CommonModule, RouterOutlet, HeaderComponent, FooterComponent],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, TranslatePipe],
+  template: `
+    <a class="skip-link" href="#main">{{ 'nav.skip' | t }}</a>
+    <app-header />
+    <main id="main" tabindex="-1">
+      <router-outlet />
+    </main>
+    <app-footer />
+  `,
+  styles: `
+    .skip-link {
+      position: fixed; inset-inline-start: 1rem; top: -4rem; z-index: 100;
+      padding: .75rem 1rem; background: var(--accent); color: var(--on-accent); font-weight: 600;
+    }
+    .skip-link:focus { top: 1rem; }
+    main:focus { outline: none; }
+  `,
 })
-export class App implements OnInit {
-  router = inject(Router);
-  smoothScrollService = inject(SmoothScrollService);
-  currentUrl = '';
-
-  ngOnInit(): void {
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: NavigationEnd) => {
-        this.currentUrl = event.url.split('#')[0]; // Remove fragment for comparison
-        
-        // Handle fragment navigation
-        if (event.url.includes('#')) {
-          const fragment = event.url.split('#')[1];
-          setTimeout(() => {
-            this.smoothScrollService.scrollToElement(fragment);
-          }, 100);
-        } else {
-          // Scroll to top for route changes without fragments (e.g., sector detail pages)
-          setTimeout(() => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }, 100);
-        }
-      });
-    this.currentUrl = this.router.url.split('#')[0];
-  }
-
-  isHomePage(): boolean {
-    return this.currentUrl === '/' || this.currentUrl === '';
-  }
-
-  isSectorsPage(): boolean {
-    return this.currentUrl.startsWith('/sectors');
-  }
+export class App {
+  // Created here so the <html> lang/dir attributes stay in sync from the first render.
+  protected i18n = inject(I18nService);
 }

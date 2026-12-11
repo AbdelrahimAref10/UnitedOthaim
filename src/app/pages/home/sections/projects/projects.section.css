@@ -1,0 +1,65 @@
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2.25rem; }
+.filter {
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur), color var(--dur), border-color var(--dur);
+}
+.filter:hover { border-color: var(--line-strong); color: var(--text); }
+.filter.is-active { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.project { animation: pop 0.7s var(--ease-out) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes pop { from { opacity: 0; transform: translateY(20px) scale(0.98); } }
+
+.project__link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  transition: box-shadow 0.45s var(--ease-out), transform 0.45s var(--ease-out), border-color 0.35s;
+}
+.project__link:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); border-color: transparent; }
+
+.project__img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--inverse-bg); }
+.project__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+.project__link:hover .project__img img { transform: scale(1.07); }
+.project__img.is-logo { background: #ffffff; border-bottom: 1px solid var(--line); }
+.project__img.is-logo img { object-fit: contain; padding: 1.75rem 2.5rem; }
+
+.project__body { padding: 1.25rem 1.4rem 1.5rem; padding-inline-end: 4rem; }
+.project__sector { font-size: var(--step--2); font-weight: 600; color: var(--accent-text); }
+.project h3 { margin-top: 0.4rem; font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; line-height: 1.5; }
+
+.project__go {
+  position: absolute;
+  inset-inline-end: 1.25rem;
+  bottom: 1.4rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  transition: background-color var(--dur), color var(--dur);
+}
+.project__link:hover .project__go { background: var(--accent); color: var(--on-accent); }
+
+@media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }

@@ -1,3 +1,5 @@
-/* Import Tailwind and custom styles */
-@import './styles/main.css';
-@import './styles/theme.css';
+/* Global styles. Change colors, fonts and spacing in styles/tokens.css. */
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/components.css';
+@import './styles/motion.css';

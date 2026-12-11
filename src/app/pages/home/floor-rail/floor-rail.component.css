@@ -1,0 +1,74 @@
+:host {
+  position: fixed;
+  inset-inline-end: clamp(0.75rem, 1.6vw, 1.75rem);
+  top: 50%;
+  z-index: 40;
+  transform: translateY(-50%);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--header-bg);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* The lit display, like the one above an elevator door */
+.rail__display {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 3.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-night);
+  font-family: var(--font-number);
+  line-height: 1;
+}
+.rail__arrow { font-size: 0.55rem; color: var(--brand-pink); transition: transform var(--dur) var(--ease-out); }
+.rail__arrow.is-down { transform: rotate(180deg); }
+.rail__number { font-size: 1.25rem; font-weight: 800; color: var(--brand-pink); text-shadow: 0 0 10px rgb(255 93 125 / 0.6); }
+
+.rail__floors { display: flex; flex-direction: column-reverse; gap: 0.1rem; }
+
+.rail__floor {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 1.8rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-number);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: background-color var(--dur), color var(--dur);
+}
+.rail__floor:hover { background: var(--surface-2); color: var(--text); }
+.rail__floor.is-current { background: var(--accent); color: var(--on-accent); }
+
+.rail__label {
+  position: absolute;
+  inset-inline-end: calc(100% + 0.9rem);
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--brand-night);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0.4rem);
+  transition: opacity var(--dur), transform var(--dur) var(--ease-out);
+}
+:host-context([dir='rtl']) .rail__label { transform: translateX(-0.4rem); }
+.rail__floor:hover .rail__label,
+.rail__floor:focus-visible .rail__label { opacity: 1; transform: none; }
+
+@media (max-width: 1100px) { :host { display: none; } }
