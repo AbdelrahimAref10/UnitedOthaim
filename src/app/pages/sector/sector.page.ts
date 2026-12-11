@@ -2,6 +2,7 @@ import { Component, DestroyRef, ElementRef, afterNextRender, computed, effect, i
 import { Router, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { I18N_PIPES } from '../../core/i18n/i18n.pipes';
+import { ProfileDownloadDirective } from '../../shared/profile/profile-download.directive';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { IconComponent } from '../../shared/icon/icon.component';
 import { RevealDirective } from '../../shared/motion/reveal.directive';
@@ -17,7 +18,7 @@ const SERVICE_ICONS = ['gear', 'wrench', 'layers', 'check', 'plan', 'building'];
 /** /sectors/:id — all content comes from src/app/data/sectors/<id>.ts */
 @Component({
   selector: 'app-sector-page',
-  imports: [RouterLink, IconComponent, RevealDirective, CountUpDirective, CtaBand, ...I18N_PIPES],
+  imports: [ProfileDownloadDirective, RouterLink, IconComponent, RevealDirective, CountUpDirective, CtaBand, ...I18N_PIPES],
   templateUrl: './sector.page.html',
   styleUrl: './sector.page.css',
 })
@@ -59,7 +60,6 @@ export class SectorPage {
   });
   protected projects = computed(() => (this.showAll() ? this.filtered() : this.filtered().slice(0, PROJECTS_PREVIEW)));
   protected hasMoreProjects = computed(() => this.filtered().length > PROJECTS_PREVIEW);
-  protected groupCount = (id: string) => (this.sector()?.projects ?? []).filter(p => p.group === id).length;
   protected clientLogos = computed(() => {
     const s = this.sector();
     if (!s) return [];

@@ -249,6 +249,11 @@ export const investments: Sector = {
     { id: 'realEstate', label: { en: 'Real estate', ar: 'التطوير العقاري' } },
     { id: 'hospitality', label: { en: 'Hospitality', ar: 'الضيافة' } },
   ],
+  highlights: [
+    { icon: 'award', title: { en: 'Qualified real estate developer', ar: 'مطوّر عقاري مؤهل' }, description: { en: 'By the Ministry of Municipalities and Housing.', ar: 'من وزارة البلديات والإسكان.' } },
+    { icon: 'star', title: { en: 'Twenty years in hospitality', ar: 'عشرون عامًا في الضيافة' }, description: { en: 'Hotels in Riyadh and Makkah.', ar: 'فنادق في الرياض ومكة المكرمة.' } },
+    { icon: 'building', title: { en: 'Projects across the Kingdom', ar: 'مشاريع على مستوى المملكة' }, description: { en: 'Riyadh, Makkah, Madinah, Al-Jouf and Unaizah.', ar: 'الرياض ومكة المكرمة والمدينة المنورة والجوف وعنيزة.' } },
+  ],
   clients: [
     31,
     32,

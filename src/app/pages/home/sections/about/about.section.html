@@ -50,7 +50,7 @@
             {{ 'home.about.cta' | t }}
             <app-icon name="arrow" class="flip" />
           </a>
-          <a [href]="company.profilePdf | loc" download target="_blank" rel="noopener" class="btn btn--outline">
+          <a appProfileDownload class="btn btn--outline">
             <app-icon name="download" />
             {{ 'actions.downloadProfile' | t }}
           </a>

@@ -1,6 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18N_PIPES } from '../../../../core/i18n/i18n.pipes';
+import { ProfileDownloadDirective } from '../../../../shared/profile/profile-download.directive';
 import { IconComponent } from '../../../../shared/icon/icon.component';
 import { SECTORS } from '../../../../data/sectors';
 import { COMPANY } from '../../../../data/company';
@@ -14,7 +15,7 @@ const SLIDES = [
 
 @Component({
   selector: 'app-hero-section',
-  imports: [RouterLink, IconComponent, ...I18N_PIPES],
+  imports: [ProfileDownloadDirective, RouterLink, IconComponent, ...I18N_PIPES],
   templateUrl: './hero.section.html',
   styleUrl: './hero.section.css',
 })

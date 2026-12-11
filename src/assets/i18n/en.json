@@ -28,7 +28,7 @@
     "exploreSectors": "Explore our sectors",
     "viewSector": "View sector",
     "downloadProfile": "Download company profile",
-    "showAllProjects": "Show all {count} projects",
+    "showAllProjects": "Show all projects",
     "showFewer": "Show fewer projects",
     "backHome": "Back to home",
     "call": "Call us",
@@ -123,7 +123,7 @@
     },
     "clients": {
       "title": "Trusted by leading organisations",
-      "lead": "{count} government and private organisations have worked with us.",
+      "lead": "Ministries, universities, hospitals and leading companies across the Kingdom.",
       "kicker": "Our clients"
     },
     "leadership": {
@@ -197,18 +197,12 @@
     "breadcrumb": "Sectors",
     "services": "What we do",
     "projects": "Selected projects",
-    "projectsCount": "{count} projects",
     "strengths": "What sets this sector apart",
     "clients": "Clients of this sector",
     "next": "Next project",
     "ctaTitle": "Planning a project with our {sector}?",
     "ctaText": "Our team will review your requirements and reply with the next steps.",
     "overview": "Overview",
-    "facts": {
-      "projects": "Projects",
-      "clients": "Clients",
-      "services": "Services"
-    },
     "other": "Explore other sectors",
     "close": "Close",
     "prev": "Previous project",
@@ -224,7 +218,8 @@
     "fields": "Fields covered",
     "visit": "Visit website",
     "allProjects": "All",
-    "download": "Download the profile"
+    "download": "Download the profile",
+    "projectsTitle": "Some of our projects"
   },
   "footer": {
     "about": "A Saudi group working across contracting, elevators, investment and technology consulting since 1994.",

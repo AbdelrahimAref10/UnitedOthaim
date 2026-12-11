@@ -19,7 +19,7 @@
         {{ 'actions.exploreSectors' | t }}
         <app-icon name="arrow" class="flip" />
       </a>
-      <a [href]="company.profilePdf | loc" download class="btn btn--ghost" target="_blank" rel="noopener">
+      <a appProfileDownload class="btn btn--ghost">
         <app-icon name="download" />
         {{ 'actions.downloadProfile' | t }}
       </a>

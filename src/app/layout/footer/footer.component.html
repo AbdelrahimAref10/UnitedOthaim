@@ -3,7 +3,7 @@
     <div class="footer__brand">
       <img src="assets/images/logo.png" alt="{{ 'brandShort' | t }}" width="220" height="74" loading="lazy" />
       <p>{{ 'footer.about' | t }}</p>
-      <a [href]="company.profilePdf | loc" download target="_blank" rel="noopener" class="footer__profile">
+      <a appProfileDownload class="footer__profile">
         <app-icon name="download" /> {{ 'actions.downloadProfile' | t }}
       </a>
     </div>

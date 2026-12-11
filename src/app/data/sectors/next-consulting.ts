@@ -44,6 +44,11 @@ export const nextConsulting: Sector = {
     { name: 'Microsoft Dynamics 365 Business Central', logo: `${NCS}/dynamics-365-business-central.png` },
   ],
   website: 'https://www.next-cs.net',
+  highlights: [
+    { icon: 'award', title: { en: 'Microsoft partner', ar: 'شريك مايكروسوفت' }, description: { en: 'Microsoft Dynamics 365 Solutions Partner.', ar: 'شريك حلول Microsoft Dynamics 365.' } },
+    { icon: 'layers', title: { en: 'Integrated applications', ar: 'تطبيقات متكاملة' }, description: { en: 'Sales, finance, human resources and operations.', ar: 'المبيعات والمالية والموارد البشرية والعمليات.' } },
+    { icon: 'building', title: { en: 'Government and private sector', ar: 'القطاع الحكومي والخاص' }, description: { en: 'Universities, holding companies and public programs.', ar: 'جامعات وشركات قابضة وبرامج حكومية.' } },
+  ],
   clients: [],
   clientImages: [
     { name: 'Kingdom Holding', logo: `${NCS}/client-kingdom-holding.png` },

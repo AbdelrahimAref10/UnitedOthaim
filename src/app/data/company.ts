@@ -21,6 +21,11 @@ export const COMPANY = {
     en: 'assets/profile/united-othaim-profile-en.pdf',
     ar: 'assets/profile/united-othaim-profile-ar.pdf',
   } satisfies LocalizedText,
+  /** Name the profile is saved under. */
+  profileFileName: {
+    en: 'United-Othaim-Company-Profile.pdf',
+    ar: 'الملف-التعريفي-العثيم-المتحدة.pdf',
+  } satisfies LocalizedText,
 };
 
 /** Headline numbers. All come from the company profile (elevator figures from the elevator sector page). */

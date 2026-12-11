@@ -14,7 +14,6 @@ const half = Math.ceil(all.length / 2);
   styleUrl: './clients.section.css',
 })
 export class ClientsSection {
-  protected count = CLIENT_LOGO_COUNT;
   /** Manufacturer partners, from the elevator sector data. */
   protected partners = elevator.partners ?? [];
   /** Two rows moving in opposite directions. Each row is rendered twice for a seamless loop. */

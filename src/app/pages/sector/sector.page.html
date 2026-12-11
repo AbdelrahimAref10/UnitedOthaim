@@ -27,21 +27,25 @@
         } @else if (s.projects.length) {
           <a [routerLink]="[]" fragment="projects" class="btn btn--ghost">{{ 'actions.viewProjects' | t }}</a>
         }
-        <a [href]="company.profilePdf | loc" download target="_blank" rel="noopener" class="btn btn--ghost">
+        <a appProfileDownload class="btn btn--ghost">
           <app-icon name="download" />
           {{ 'sector.download' | t }}
         </a>
       </div>
 
-      <ul class="s-facts">
-        @if (s.projects.length) {
-          <li><strong [countUp]="s.projects.length"></strong><span>{{ 'sector.facts.projects' | t }}</span></li>
-        }
-        @if (s.clients.length) {
-          <li><strong [countUp]="s.clients.length" suffix="+"></strong><span>{{ 'sector.facts.clients' | t }}</span></li>
-        }
-        <li><strong [countUp]="s.services.length"></strong><span>{{ 'sector.facts.services' | t }}</span></li>
-      </ul>
+      @if (s.highlights?.length) {
+        <ul class="s-highlights">
+          @for (h of s.highlights!; track h.title.en) {
+            <li class="s-highlight">
+              <span class="s-highlight__icon"><app-icon [name]="h.icon" /></span>
+              <span>
+                <strong>{{ h.title | loc }}</strong>
+                <small>{{ h.description | loc }}</small>
+              </span>
+            </li>
+          }
+        </ul>
+      }
     </div>
 
     <nav class="container s-switch" [attr.aria-label]="'footer.sectors' | t">
@@ -176,17 +180,17 @@
         <header class="section-head" reveal>
           <div>
             <p class="kicker">{{ 'sector.projects' | t }}</p>
-            <h2 class="section-title">{{ 'sector.projectsCount' | t: { count: (s.projects.length | num) } }}</h2>
+            <h2 class="section-title">{{ 'sector.projectsTitle' | t }}</h2>
           </div>
         </header>
         @if (s.projectGroups?.length) {
           <div class="s-tabs" role="group" [attr.aria-label]="'sector.projects' | t">
             <button type="button" class="s-tab" [class.is-active]="group() === 'all'" [attr.aria-pressed]="group() === 'all'" (click)="setGroup('all')">
-              {{ 'sector.allProjects' | t }} <span>{{ s.projects.length | num }}</span>
+              {{ 'sector.allProjects' | t }}
             </button>
             @for (g of s.projectGroups!; track g.id) {
               <button type="button" class="s-tab" [class.is-active]="group() === g.id" [attr.aria-pressed]="group() === g.id" (click)="setGroup(g.id)">
-                {{ g.label | loc }} <span>{{ groupCount(g.id) | num }}</span>
+                {{ g.label | loc }}
               </button>
             }
           </div>
@@ -210,7 +214,7 @@
         @if (hasMoreProjects()) {
           <div class="s-projects__more">
             <button type="button" class="btn btn--outline" (click)="showAll.set(!showAll())" [attr.aria-expanded]="showAll()">
-              {{ showAll() ? ('actions.showFewer' | t) : ('actions.showAllProjects' | t: { count: (filtered().length | num) }) }}
+              {{ showAll() ? ('actions.showFewer' | t) : ('actions.showAllProjects' | t) }}
             </button>
           </div>
         }

@@ -237,6 +237,11 @@ export const contracting: Sector = {
       }
     }
   ],
+  highlights: [
+    { icon: 'award', title: { en: 'First-Class classification', ar: 'تصنيف الدرجة الأولى' }, description: { en: 'Classified First-Class in contracting.', ar: 'حاصل على تصنيف الدرجة الأولى في المقاولات.' } },
+    { icon: 'building', title: { en: 'Government and private sector', ar: 'القطاع الحكومي والأهلي' }, description: { en: 'Diverse projects for government and private entities.', ar: 'مشاريع متنوعة مع مختلف القطاعات الحكومية والأهلية.' } },
+    { icon: 'shield', title: { en: 'Hospitals, universities, security', ar: 'مستشفيات وجامعات وجهات أمنية' }, description: { en: 'King Fahd Medical City, King Saud University, Public Security.', ar: 'مدينة الملك فهد الطبية وجامعة الملك سعود والأمن العام.' } },
+  ],
   clients: [
     11,
     12,

@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { I18N_PIPES } from '../../../../core/i18n/i18n.pipes';
+import { ProfileDownloadDirective } from '../../../../shared/profile/profile-download.directive';
 import { IconComponent } from '../../../../shared/icon/icon.component';
 import { RevealDirective } from '../../../../shared/motion/reveal.directive';
 import { CountUpDirective } from '../../../../shared/motion/count-up.directive';
@@ -15,7 +16,7 @@ const MILESTONES = [
 
 @Component({
   selector: 'app-about-section',
-  imports: [RouterLink, IconComponent, RevealDirective, CountUpDirective, ...I18N_PIPES],
+  imports: [ProfileDownloadDirective, RouterLink, IconComponent, RevealDirective, CountUpDirective, ...I18N_PIPES],
   templateUrl: './about.section.html',
   styleUrl: './about.section.css',
 })

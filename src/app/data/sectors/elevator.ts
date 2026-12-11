@@ -515,6 +515,11 @@ export const elevator: Sector = {
     { id: 'previous', label: { en: 'Previous projects', ar: 'مشاريعنا السابقة' } },
     { id: 'current', label: { en: 'Current projects', ar: 'مشاريعنا الحالية' } },
   ],
+  highlights: [
+    { icon: 'clock', title: { en: 'Since 2006', ar: 'منذ ٢٠٠٦' }, description: { en: 'Supply, installation and maintenance of elevators and escalators.', ar: 'توريد وتركيب وصيانة المصاعد والسلالم الكهربائية.' } },
+    { icon: 'handshake', title: { en: 'Exclusive agencies', ar: 'وكالات حصرية' }, description: { en: 'And partnerships with KONE, OTIS and Mitsubishi Electric.', ar: 'وتعاون مع كبرى الشركات المصنعة مثل كوني وأوتيس وميتسوبيشي إلكتريك.' } },
+    { icon: 'gear', title: { en: 'Dedicated spare parts division', ar: 'قسم متخصص لقطع الغيار' }, description: { en: 'Everything clients need in one place.', ar: 'كل ما يحتاجه العملاء في مكان واحد.' } },
+  ],
   clients: [
     1,
     2,

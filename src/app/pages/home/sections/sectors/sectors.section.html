@@ -18,9 +18,6 @@
               <span class="sector-row__text">
                 <span class="sector-row__name">{{ sector.name | loc }}</span>
                 <span class="sector-row__summary">{{ sector.summary | loc }}</span>
-                @if (sector.projects.length) {
-                  <span class="sector-row__meta">{{ 'sector.projectsCount' | t: { count: (sector.projects.length | num) } }}</span>
-                }
               </span>
               <span class="sector-row__go"><app-icon name="arrow" class="flip" /></span>
             </a>

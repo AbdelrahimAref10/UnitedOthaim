@@ -62,6 +62,8 @@ export interface Sector {
   clients: number[];
   /** Client logos given as files, used instead of `clients` when present. */
   clientImages?: NamedLogo[];
+  /** Credentials shown in the page header. Facts from the company profile, never counts. */
+  highlights?: SectorStrength[];
   /** Headline numbers for this sector. */
   stats?: Figure[];
   /** Manufacturer or technology partners. */
