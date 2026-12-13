@@ -114,6 +114,6 @@
 }
 
 /* Leave room for the home page floor rail where it would overlap content */
-@media (min-width: 1101px) and (max-width: 1540px) {
-  .has-rail .container { padding-inline-end: 6rem; }
+@media (min-width: 1101px) {
+  .has-rail .container { padding-inline-end: max(var(--gutter), 6rem); }
 }

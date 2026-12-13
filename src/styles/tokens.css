@@ -28,8 +28,9 @@
   --step-5: clamp(2.375rem, 1.5rem + 3.4vw, 4.25rem);
 
   /* Space & layout */
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --container: 80rem;
+  /* The layout fills every screen width; only this side padding frames it. */
+  --gutter: clamp(1rem, 3vw, 4rem);
+  --container: 100%;
   --section-y: clamp(4.5rem, 9vw, 7.5rem);
   --header-h: 4.5rem;
   --radius-sm: 8px;

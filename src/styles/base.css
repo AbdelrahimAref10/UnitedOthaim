@@ -53,3 +53,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Scale the whole type and spacing system up a little on very large screens, so full-width layouts keep their proportions. */
+@media (min-width: 1920px) { html { font-size: 106.25%; } }
+@media (min-width: 2400px) { html { font-size: 118.75%; } }
+@media (min-width: 3200px) { html { font-size: 137.5%; } }
