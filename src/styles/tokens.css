@@ -1,6 +1,6 @@
 /*
  * Design tokens — the single place to change the look of the site.
- * Brand: crimson mark + night-navy wordmark from the United Othaim logo.
+ * Brand: the pink and green of the United Othaim logo, sampled from the logo file.
  *
  * Components use only the SEMANTIC tokens (--bg, --text, --accent…), never raw brand values,
  * so light and dark themes switch by changing this file alone.
@@ -8,16 +8,16 @@
 
 :root {
   /* Brand (raw) */
-  --brand-crimson: #b3123a;
-  --brand-crimson-deep: #8c0e2d;
-  --brand-pink: #ff5d7d;
-  --brand-night: #141b2d;
+  --brand-pink: #cb2072;        /* logo pink */
+  --brand-pink-deep: #a8195d;
+  --brand-pink-light: #ffcce3;  /* pink for text on green (AA contrast) */
+  --brand-green: #226874;       /* logo green */
   --white: #ffffff;
 
   /* Type */
-  --font-display: 'Archivo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-number: 'Archivo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-display: 'Alexandria', 'Tajawal', system-ui, sans-serif;  /* headings, buttons, numbers */
+  --font-body: 'Tajawal', 'Alexandria', system-ui, sans-serif;     /* running text */
+  --font-number: 'Alexandria', system-ui, sans-serif;
   --step--2: 0.8125rem;
   --step--1: 0.875rem;
   --step-0: 1rem;
@@ -44,52 +44,52 @@
   /* ---------- Light theme (default) ---------- */
   color-scheme: light;
   --bg: #ffffff;                 /* page */
-  --bg-alt: #f4f5f7;             /* alternating sections */
+  --bg-alt: #f2f6f6;             /* alternating sections */
   --surface: #ffffff;            /* cards on any background */
-  --surface-2: #f4f5f7;          /* inputs, wells, nested surfaces */
-  --text: #141b2d;
-  --text-muted: #586073;
-  --line: #e3e6eb;
-  --line-strong: #c9ced8;
-  --accent: var(--brand-crimson);           /* buttons, fills */
-  --accent-hover: var(--brand-crimson-deep);
-  --accent-text: var(--brand-crimson);      /* crimson used as text/icons on --bg */
-  --accent-soft: #fbe9ed;                   /* tinted backgrounds */
+  --surface-2: #f2f6f6;          /* inputs, wells, nested surfaces */
+  --text: #10292e;
+  --text-muted: #4f6266;
+  --line: #dfe7e8;
+  --line-strong: #c4d1d3;
+  --accent: var(--brand-pink);           /* buttons, fills */
+  --accent-hover: var(--brand-pink-deep);
+  --accent-text: var(--brand-pink);      /* pink used as text/icons on --bg */
+  --accent-soft: #fbe8f1;                   /* tinted backgrounds */
   --on-accent: #ffffff;
   --header-bg: rgb(255 255 255 / 0.85);
   --logo-filter: none;
-  --shadow-soft: 0 1px 2px rgb(20 27 45 / 0.04), 0 12px 32px -12px rgb(20 27 45 / 0.14);
-  --shadow-lift: 0 2px 4px rgb(20 27 45 / 0.05), 0 28px 60px -20px rgb(20 27 45 / 0.28);
+  --shadow-soft: 0 1px 2px rgb(34 104 116 / 0.04), 0 12px 32px -12px rgb(34 104 116 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(34 104 116 / 0.05), 0 28px 60px -20px rgb(34 104 116 / 0.28);
 
   /* Always-dark sections (hero, figures, contact) */
-  --inverse-bg: #141b2d;
+  --inverse-bg: var(--brand-green);
   --inverse-surface: rgb(255 255 255 / 0.06);
   --on-inverse: #ffffff;
-  --on-inverse-muted: #a9b0bf;
+  --on-inverse-muted: #c5dadd;
   --line-inverse: rgb(255 255 255 / 0.12);
-  --accent-on-inverse: #ff6b88;
+  --accent-on-inverse: var(--brand-pink-light);
 }
 
 /* ---------- Dark theme ---------- */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0b101c;
-  --bg-alt: #101626;
-  --surface: #151c2e;
-  --surface-2: #1b2338;
-  --text: #e8ebf2;
-  --text-muted: #9aa3b6;
+  --bg: #0a1d21;
+  --bg-alt: #0e252a;
+  --surface: #122c31;
+  --surface-2: #17353b;
+  --text: #e6efef;
+  --text-muted: #9db4b7;
   --line: rgb(255 255 255 / 0.08);
   --line-strong: rgb(255 255 255 / 0.18);
-  --accent: #c8173f;
-  --accent-hover: #e01f4b;
-  --accent-text: #ff6b88;
-  --accent-soft: rgb(200 23 63 / 0.16);
-  --header-bg: rgb(11 16 28 / 0.82);
+  --accent: var(--brand-pink);
+  --accent-hover: #dc3584;
+  --accent-text: #f27ab3;
+  --accent-soft: rgb(203 32 114 / 0.18);
+  --header-bg: rgb(10 29 33 / 0.85);
   --logo-filter: brightness(0) invert(1);
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 60px -20px rgb(0 0 0 / 0.75);
 
-  --inverse-bg: #111830;
+  --inverse-bg: #184e57;
   --inverse-surface: rgb(255 255 255 / 0.05);
 }

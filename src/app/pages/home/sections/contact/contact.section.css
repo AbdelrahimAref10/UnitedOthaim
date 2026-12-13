@@ -15,7 +15,7 @@
 }
 .contact__details dt app-icon { color: var(--accent-on-inverse); font-size: 1.1rem; }
 .contact__details dd { margin: 0.35rem 0 0; font-size: var(--step-1); color: var(--on-inverse); overflow-wrap: anywhere; }
-.contact__details a:hover { color: #ff8ba3; }
+.contact__details a:hover { color: var(--brand-pink-light); }
 .contact__map {
   display: inline-block;
   margin-top: 0.5rem;

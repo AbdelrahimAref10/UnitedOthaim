@@ -26,13 +26,13 @@
   width: 2.5rem;
   height: 3.25rem;
   border-radius: var(--radius-pill);
-  background: var(--brand-night);
+  background: var(--brand-green);
   font-family: var(--font-number);
   line-height: 1;
 }
-.rail__arrow { font-size: 0.55rem; color: var(--brand-pink); transition: transform var(--dur) var(--ease-out); }
+.rail__arrow { font-size: 0.55rem; color: var(--brand-pink-light); transition: transform var(--dur) var(--ease-out); }
 .rail__arrow.is-down { transform: rotate(180deg); }
-.rail__number { font-size: 1.25rem; font-weight: 800; color: var(--brand-pink); }
+.rail__number { font-size: 1.25rem; font-weight: 800; color: var(--brand-pink-light); }
 
 .rail__floors { display: flex; flex-direction: column-reverse; gap: 0.1rem; }
 
@@ -57,7 +57,7 @@
   inset-inline-end: calc(100% + 0.9rem);
   padding: 0.3rem 0.7rem;
   border-radius: var(--radius-sm);
-  background: var(--brand-night);
+  background: var(--brand-green);
   color: var(--white);
   font-family: var(--font-body);
   font-weight: 500;

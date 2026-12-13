@@ -30,7 +30,7 @@ export const COMPANY = {
 
 /** Headline numbers. All come from the company profile (elevator figures from the elevator sector page). */
 export const FIGURES: Figure[] = [
-  { icon: 'clock', value: new Date().getFullYear() - COMPANY.founded, suffix: '+', label: { en: 'Years since 1994', ar: 'عامًا منذ ١٩٩٤' } },
+  { icon: 'clock', value: new Date().getFullYear() - COMPANY.founded, suffix: '+', label: { en: 'Years since 1994', ar: 'عامًا منذ 1994' } },
   { icon: 'building', value: 4, suffix: '', label: { en: 'Business sectors', ar: 'قطاعات أعمال' } },
   { icon: 'crane', value: 3500, suffix: '+', label: { en: 'Elevators installed', ar: 'مصعد تم تركيبه' } },
   { icon: 'gear', value: 5000, suffix: '+', label: { en: 'Elevators under maintenance', ar: 'مصعد تحت الصيانة' } },
@@ -43,7 +43,7 @@ export const LEADERS: Leader[] = [
     photo: 'assets/images/team/3.avif',
   },
   {
-    name: { en: 'A. Muhammad bin Abdullah Al-Othaim', ar: 'أ. محمد بن عبد الله العثيم' },
+    name: { en: 'A. Muhammad bin Ahmed Al-Othaim', ar: 'أ. محمد بن أحمد العثيم' },
     role: { en: 'Chief Executive Officer', ar: 'الرئيس التنفيذي' },
     photo: 'assets/images/team/2.avif',
   },

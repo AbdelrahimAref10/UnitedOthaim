@@ -26,6 +26,7 @@
   border-radius: var(--radius-md);
   background: #ffffff;
   border: 1px solid var(--line);
+  transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur) var(--ease-out);
 }
 .marquee__logo img {
   position: absolute;
@@ -33,11 +34,15 @@
   width: calc(100% - 2.5rem);
   height: calc(100% - 2.5rem);
   object-fit: contain;
-  filter: grayscale(1);
-  opacity: 0.75;
-  transition: filter var(--dur), opacity var(--dur);
+  transition: transform var(--dur) var(--ease-out), filter var(--dur);
 }
-.marquee__logo:hover img { filter: none; opacity: 1; }
+/* Hover lights the card up: brand-pink outline and glow, logo slightly larger and brighter. */
+.marquee__logo:hover {
+  border-color: var(--brand-pink);
+  box-shadow: 0 0 0 3px rgb(203 32 114 / 0.14), 0 14px 30px -12px rgb(203 32 114 / 0.45);
+  transform: translateY(-3px);
+}
+.marquee__logo:hover img { transform: scale(1.06); filter: brightness(1.06) saturate(1.15); }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
 

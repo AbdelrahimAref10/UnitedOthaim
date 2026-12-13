@@ -20,14 +20,11 @@ export class LocalizePipe implements PipeTransform {
   }
 }
 
-/** `{{ 2024 | num }}` — Arabic-Indic digits in Arabic, Latin digits in English */
+/** `{{ 2024 | num }}` — Latin digits in both languages (the client wants English digits in Arabic too). */
 @Pipe({ name: 'num', pure: false })
 export class NumberPipe implements PipeTransform {
-  private i18n = inject(I18nService);
   transform(value: number | string): string {
-    return this.i18n.lang() === 'ar'
-      ? String(value).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d])
-      : String(value);
+    return String(value);
   }
 }
 

@@ -20,7 +20,7 @@ export class CountUpDirective implements OnInit, OnDestroy {
 
   constructor() {
     effect(() => {
-      const format = new Intl.NumberFormat(this.i18n.lang() === 'ar' ? 'ar-SA' : 'en-US');
+      const format = new Intl.NumberFormat('en-US');
       this.el.textContent = format.format(this.current()) + this.suffix();
     });
   }

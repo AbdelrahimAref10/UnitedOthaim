@@ -1,28 +1,21 @@
 <section id="figures" class="figures">
-  <div class="figures__bg" aria-hidden="true">
-    <img src="assets/images/hero-slide-1.jpg" alt="" loading="lazy" />
-  </div>
-
   <div class="container figures__inner">
-    <header class="figures__head">
-      <div reveal>
-        <p class="kicker">{{ 'home.figures.kicker' | t }}</p>
-        <h2 class="section-title">{{ 'home.figures.title' | t }}</h2>
-      </div>
-      <p class="figures__lead" reveal [revealDelay]="120">{{ 'home.figures.lead' | t }}</p>
+    <header class="figures__head" reveal>
+      <p class="kicker">{{ 'home.figures.kicker' | t }}</p>
+      <h2 class="section-title">{{ 'home.figures.title' | t }}</h2>
+      <p class="figures__lead">{{ 'home.figures.lead' | t }}</p>
     </header>
 
-    <ul class="figures__grid">
+    <ul class="figures__grid" reveal [revealDelay]="120">
       @for (figure of figures; track figure.label.en; let i = $index) {
-        <li reveal="scale" [revealDelay]="i * 110">
-          <div class="stat">
-            <span class="stat__icon"><app-icon [name]="figure.icon" /></span>
-            <p class="stat__value">
-              <span [countUp]="figure.value" [duration]="1600 + i * 200"></span><em>{{ figure.suffix }}</em>
-            </p>
-            <p class="stat__label">{{ figure.label | loc }}</p>
-            <span class="stat__bar" aria-hidden="true"></span>
-          </div>
+        <li class="stat">
+          <p class="stat__label">
+            <app-icon [name]="figure.icon" />
+            <span>{{ figure.label | loc }}</span>
+          </p>
+          <p class="stat__value">
+            <bdi dir="ltr"><span [countUp]="figure.value" [duration]="1400 + i * 150"></span>@if (figure.suffix) {<em>{{ figure.suffix }}</em>}</bdi>
+          </p>
         </li>
       }
     </ul>

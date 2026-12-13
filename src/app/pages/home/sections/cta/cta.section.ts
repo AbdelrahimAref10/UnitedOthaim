@@ -36,15 +36,15 @@ import { COMPANY } from '../../../../data/company';
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem 3rem;
       padding: clamp(2rem, 5vw, 3.5rem) clamp(1.75rem, 5vw, 4rem);
       border-radius: var(--radius-lg);
-      background: var(--brand-crimson);
+      background: var(--brand-pink);
       color: var(--white);
-      box-shadow: 0 40px 80px -40px rgb(179 18 58 / 0.7);
+      box-shadow: 0 40px 80px -40px rgb(203 32 114 / 0.7);
     }
     h2 { font-size: var(--step-4); max-width: 18ch; }
     p { margin-top: .6rem; max-width: 46ch; color: rgb(255 255 255 / .85); }
     .cta__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-    .cta__primary { background: var(--white); color: var(--brand-crimson); }
-    .cta__primary:hover { background: var(--brand-night); color: var(--white); }
+    .cta__primary { background: var(--white); color: var(--brand-pink); }
+    .cta__primary:hover { background: var(--brand-green); color: var(--white); }
   `,
 })
 export class CtaBand {

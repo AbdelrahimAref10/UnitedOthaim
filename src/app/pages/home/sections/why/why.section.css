@@ -32,7 +32,7 @@
   justify-content: space-between;
   padding: clamp(1.75rem, 3vw, 2.75rem);
   border: 0;
-  background: var(--brand-night);
+  background: var(--brand-green);
   color: var(--white);
 }
 .tile__photo {
@@ -50,7 +50,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: rgb(20 27 45 / 0.72);
+  background: rgb(34 104 116 / 0.72);
 }
 .tile--feature:hover .tile__photo { transform: scale(1.05); opacity: 0.45; }
 .tile--feature h3 { font-size: var(--step-3); }
@@ -58,9 +58,9 @@
 .tile__feature-top { display: grid; gap: 0.3rem; }
 .tile__big {
   font-family: var(--font-number);
-  font-size: clamp(4rem, 2.5rem + 6vw, 7.5rem);
-  font-weight: 800;
-  font-stretch: 85%;
+  font-size: clamp(2.5rem, 1.9rem + 2.2vw, 3.75rem);
+  font-weight: 700;
+
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--white);
@@ -71,7 +71,7 @@
 /* Accent tile */
 .tile--accent {
   border: 0;
-  background: var(--brand-crimson);
+  background: var(--brand-pink);
   color: var(--white);
   justify-content: flex-end;
 }
@@ -111,3 +111,4 @@
   .tile--feature { grid-column: auto; }
   .tile--accent { min-height: 15rem; }
 }
+:host-context([dir='rtl']) .tile__big { text-align: right; }

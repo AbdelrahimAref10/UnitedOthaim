@@ -52,12 +52,12 @@
   transition: background-color var(--dur), color var(--dur), border-color var(--dur), transform var(--dur), box-shadow var(--dur);
 }
 .btn:active { transform: translateY(1px); }
-.btn--primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 24px -12px rgb(179 18 58 / 0.7); }
-.btn--primary:hover { background: var(--accent-hover); box-shadow: 0 14px 30px -12px rgb(179 18 58 / 0.8); }
+.btn--primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 24px -12px rgb(203 32 114 / 0.7); }
+.btn--primary:hover { background: var(--accent-hover); box-shadow: 0 14px 30px -12px rgb(203 32 114 / 0.8); }
 .btn--outline { border-color: var(--line-strong); color: var(--text); background: transparent; }
 .btn--outline:hover { border-color: var(--text); }
 .btn--ghost { border-color: rgb(255 255 255 / 0.35); color: var(--on-inverse); background: rgb(255 255 255 / 0.04); backdrop-filter: blur(6px); }
-.btn--ghost:hover { background: var(--white); color: var(--brand-night); border-color: var(--white); }
+.btn--ghost:hover { background: var(--white); color: var(--brand-green); border-color: var(--white); }
 .btn app-icon { font-size: 1.1em; transition: transform var(--dur) var(--ease-out); }
 .btn:hover app-icon.flip { transform: translateX(3px); }
 [dir='rtl'] .flip { transform: scaleX(-1); }

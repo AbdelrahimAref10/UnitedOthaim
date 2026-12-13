@@ -17,7 +17,7 @@ export class ThemeService {
     effect(() => {
       const theme = this.theme();
       document.documentElement.setAttribute('data-theme', theme);
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b101c' : '#ffffff');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0a1d21' : '#ffffff');
       try { localStorage.setItem(STORAGE_KEY, theme); } catch { /* storage unavailable */ }
     });
   }

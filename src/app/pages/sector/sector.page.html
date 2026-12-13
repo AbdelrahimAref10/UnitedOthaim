@@ -93,7 +93,7 @@
           @for (st of s.stats!; track st.label.en; let i = $index) {
             <li class="s-stat" reveal [revealDelay]="i * 90">
               <span class="s-stat__icon"><app-icon [name]="st.icon" /></span>
-              <strong>@if (st.plain) { {{ st.value | num }} } @else { <span [countUp]="st.value"></span>{{ st.suffix }} }</strong>
+              <strong dir="ltr">@if (st.plain) { {{ st.value | num }} } @else { <span [countUp]="st.value"></span>{{ st.suffix }} }</strong>
               <span>{{ st.label | loc }}</span>
             </li>
           }
