@@ -33,7 +33,7 @@
   inset: 1.25rem;
   width: calc(100% - 2.5rem);
   height: calc(100% - 2.5rem);
-  object-fit: contain;
+  object-fit: scale-down;
   transition: transform var(--dur) var(--ease-out), filter var(--dur);
 }
 /* Hover lights the card up: brand-pink outline and glow, logo slightly larger and brighter. */

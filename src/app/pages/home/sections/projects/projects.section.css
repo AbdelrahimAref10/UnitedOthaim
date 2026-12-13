@@ -15,8 +15,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1rem;
   margin-top: 2rem;
 }
 
@@ -36,11 +36,11 @@
 }
 .project__link:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); border-color: transparent; }
 
-.project__img { aspect-ratio: 16 / 10; overflow: hidden; background: var(--inverse-bg); }
+.project__img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--inverse-bg); }
 .project__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
 .project__link:hover .project__img img { transform: scale(1.07); }
 .project__img.is-logo { background: #ffffff; border-bottom: 1px solid var(--line); }
-.project__img.is-logo img { object-fit: contain; padding: 1.75rem 2.5rem; }
+.project__img.is-logo img { object-fit: scale-down; padding: 1.25rem; }
 
 .project__body { padding: 1.25rem 1.4rem 1.5rem; padding-inline-end: 4rem; }
 .project__sector { font-size: var(--step--2); font-weight: 600; color: var(--accent-text); }
@@ -61,5 +61,3 @@
 }
 .project__link:hover .project__go { background: var(--accent); color: var(--on-accent); }
 
-@media (max-width: 1000px) { .grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }

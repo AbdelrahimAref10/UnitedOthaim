@@ -60,8 +60,8 @@ export const contracting: Sector = {
   projects: [
     {
       title: {
-        en: "Development of the Endoscopy Unit – King Fahd Medical City",
-        ar: "تطوير وحدة التنظير الداخلي – مدينة الملك فهد الطبية"
+        en: "Comprehensive Development and Construction of the Endoscopy Unit – King Fahd Medical City",
+        ar: "تطوير وبناء شامل لوحدة المناظير الداخلية – مدينة الملك فهد الطبية"
       },
       description: {
         en: "Comprehensive development and construction of a state-of-the-art endoscopy unit with advanced medical facilities and equipment.",
@@ -144,7 +144,7 @@ export const contracting: Sector = {
         en: "Construction of a specialized VIP platform facility for official ceremonies and events.",
         ar: "بناء منشأة منصة كبار شخصيات متخصصة للاحتفالات والفعاليات الرسمية."
       },
-      image: "assets/images/contracting/proj8.jpg"
+      image: "assets/images/contracting/proj9.jpg"
     },
     {
       title: {
@@ -155,7 +155,7 @@ export const contracting: Sector = {
         en: "Complete qualification, equipment installation, and finishing works for the electronic university branch facility.",
         ar: "تأهيل كامل وتركيب المعدات وأعمال التشطيب لمنشأة فرع الجامعة الإلكترونية."
       },
-      image: "assets/images/contracting/proj9.jpg"
+      image: "assets/images/contracting/proj8.jpg"
     },
     {
       title: {

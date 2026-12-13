@@ -40,12 +40,12 @@ export const LEADERS: Leader[] = [
   {
     name: { en: 'Dr. Abdullah bin Abdulkarim Al-Othaim', ar: 'د. عبد الله بن عبد الكريم العثيم' },
     role: { en: 'Chairman of the Board of Directors', ar: 'رئيس مجلس الإدارة' },
-    photo: 'assets/images/team/3.avif',
+    photo: 'assets/images/team/leader-3.webp',
   },
   {
     name: { en: 'A. Muhammad bin Ahmed Al-Othaim', ar: 'أ. محمد بن أحمد العثيم' },
     role: { en: 'Chief Executive Officer', ar: 'الرئيس التنفيذي' },
-    photo: 'assets/images/team/2.avif',
+    photo: 'assets/images/team/leader-2.webp',
   },
 ];
 

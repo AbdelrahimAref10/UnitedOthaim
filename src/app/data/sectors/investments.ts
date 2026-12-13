@@ -216,7 +216,7 @@ export const investments: Sector = {
         en: 'One of our most important investment activities is real estate development, whether in developing land or existing properties. We have a proven track record of outstanding projects at the Kingdom level, and the company is one of the companies qualified as a real estate developer by the Ministry of Municipalities and Housing.',
         ar: 'أحد أهم الأنشطة الاستثمارية، ونعمل على تطوير العقارات سواء في تطوير الأراضي أو العقارات القائمة، ولدينا سجل حافل بالمشاريع المتميزة على مستوى المملكة، كما أن الشركة هي إحدى الشركات المؤهلة كمطوّر عقاري من وزارة البلديات والإسكان.',
       },
-      image: 'assets/images/investment/proj3.jpg',
+      image: 'assets/images/investment/proj9.jpg',
     },
     {
       title: { en: 'Al Othaim United Hospitality', ar: 'العثيم المتحدة للضيافة' },

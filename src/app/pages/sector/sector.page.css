@@ -125,7 +125,7 @@
 .s-overview { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
 .s-overview .section-title { font-size: var(--step-3); max-width: 28ch; }
 .s-overview__text { margin-top: 1.25rem; color: var(--text-muted); max-width: 62ch; }
-.s-overview__media { display: grid; gap: 0.75rem; }
+.s-overview__media { display: grid; gap: 0.75rem; width: 100%; max-width: 30rem; justify-self: end; }
 .s-overview__main { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); box-shadow: var(--shadow-lift); }
 .s-overview__thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
 .s-overview__thumbs .photo { aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
@@ -143,10 +143,11 @@
 .s-service p { font-size: var(--step--1); color: var(--text-muted); line-height: 1.8; }
 
 /* ============ Projects ============ */
+/* Project photos are ~300px wide, so cards stay near that width instead of stretching. */
 .s-projects {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1rem;
   margin-top: clamp(2rem, 4vw, 3rem);
 }
 .s-project { animation: pop 0.6s var(--ease-out) both; animation-delay: calc(var(--i) * 60ms); }
@@ -168,11 +169,12 @@
 }
 .s-project__btn:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); border-color: transparent; }
 
-.s-project__img { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--inverse-bg); }
+.s-project__img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--inverse-bg); }
 .s-project__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
 .s-project__btn:hover .s-project__img img { transform: scale(1.07); }
 .is-logos .s-project__img { background: #ffffff; border-bottom: 1px solid var(--line); }
-.is-logos .s-project__img img { object-fit: contain; padding: 1.75rem 2.5rem; }
+/* scale-down: logos are shown at most at their real size, never blown up. */
+.is-logos .s-project__img img { object-fit: scale-down; padding: 1.25rem; }
 
 .s-project__zoom {
   position: absolute;
@@ -192,8 +194,8 @@
 }
 .s-project__btn:hover .s-project__zoom, .s-project__btn:focus-visible .s-project__zoom { opacity: 1; transform: none; }
 
-.s-project__body { padding: 1.25rem 1.4rem 1.5rem; }
-.s-project h3 { font-family: var(--font-body); font-size: var(--step-0); font-weight: 600; line-height: 1.55; }
+.s-project__body { padding: 1rem 1.1rem 1.2rem; }
+.s-project h3 { font-family: var(--font-body); font-size: var(--step--1); font-weight: 600; line-height: 1.55; }
 .s-project p {
   margin-top: 0.5rem;
   font-size: var(--step--1);
@@ -235,7 +237,7 @@
 /* ============ Clients ============ */
 .s-clients {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
   gap: 1rem;
   margin-top: clamp(2rem, 4vw, 3rem);
 }
@@ -305,11 +307,11 @@
 .viewer::backdrop { background: rgb(8 34 39 / 0.85); backdrop-filter: blur(6px); }
 @keyframes viewer-in { from { opacity: 0; transform: translateY(20px) scale(0.97); } }
 
-.viewer__panel { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; }
-.viewer__img { min-height: 22rem; background: var(--inverse-bg); }
+.viewer__panel { position: relative; display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); }
+.viewer__img { aspect-ratio: 4 / 3; background: var(--inverse-bg); }
 .viewer__img img { width: 100%; height: 100%; object-fit: cover; animation: fade 0.5s ease; }
 .viewer__img.is-logo { background: #ffffff; }
-.viewer__img.is-logo img { object-fit: contain; padding: 3rem; }
+.viewer__img.is-logo img { object-fit: scale-down; padding: 2rem; }
 @keyframes fade { from { opacity: 0; } }
 
 .viewer__body { display: flex; flex-direction: column; gap: 0.75rem; padding: 2.5rem 2rem 2rem; }
@@ -360,12 +362,13 @@
 /* ============ Units ============ */
 .s-unit {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
 .s-unit + .s-unit { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+.s-unit--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
 .s-unit--flip .s-unit__media { order: 2; }
 .s-unit__media { aspect-ratio: 4 / 3; border-radius: var(--radius-lg); box-shadow: var(--shadow-lift); }
 .s-unit__num {
@@ -423,23 +426,25 @@
 .s-partners { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
 .s-partners .section-title { font-size: var(--step-2); max-width: 30ch; }
 .s-partners__list { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-.s-partner { height: 7rem; }
+.s-partner { height: 5.5rem; }
 
 /* ============ Responsive ============ */
 @media (max-width: 1000px) {
-  .s-projects { grid-template-columns: 1fr 1fr; }
   .s-strengths { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 860px) {
   .s-overview, .viewer__panel, .s-unit, .s-partners, .s-highlights { grid-template-columns: 1fr; }
   .s-highlight + .s-highlight, :host-context([dir='rtl']) .s-highlight + .s-highlight { padding-inline-start: 0; border-inline-start: 0; border-top: 1px solid rgb(255 255 255 / 0.1); }
   .s-highlight, :host-context([dir='rtl']) .s-highlight { padding: 1.1rem 0; }
+  .s-unit--flip { grid-template-columns: 1fr; }
+  .s-unit__media { max-width: 30rem; }
   .s-unit--flip .s-unit__media { order: 0; }
+  .s-overview__media { justify-self: start; }
   .s-other { grid-template-columns: 1fr; }
-  .viewer__img { min-height: 14rem; aspect-ratio: 16 / 10; }
+  .viewer__img { aspect-ratio: 16 / 10; }
   .viewer__body { padding: 1.5rem; }
 }
 @media (max-width: 600px) {
-  .s-projects, .s-strengths, .s-unit__points { grid-template-columns: 1fr; }
+  .s-strengths, .s-unit__points { grid-template-columns: 1fr; }
 }
 :host-context([dir='rtl']) .s-stat strong { text-align: right; }

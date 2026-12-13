@@ -102,7 +102,7 @@
   inset: 1.1rem;
   width: calc(100% - 2.2rem);
   height: calc(100% - 2.2rem);
-  object-fit: contain;
+  object-fit: scale-down; /* never enlarge a logo past its real size */
 }
 
 .visually-hidden {
