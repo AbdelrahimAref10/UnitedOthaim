@@ -39,12 +39,12 @@ export const FIGURES: Figure[] = [
 export const LEADERS: Leader[] = [
   {
     name: { en: 'Dr. Abdullah bin Abdulkarim Al-Othaim', ar: 'د. عبد الله بن عبد الكريم العثيم' },
-    role: { en: 'Chief Executive Officer', ar: 'الرئيس التنفيذي' },
+    role: { en: 'Chairman of the Board of Directors', ar: 'رئيس مجلس الإدارة' },
     photo: 'assets/images/team/3.avif',
   },
   {
     name: { en: 'A. Muhammad bin Abdullah Al-Othaim', ar: 'أ. محمد بن عبد الله العثيم' },
-    role: { en: 'General Director', ar: 'المدير العام' },
+    role: { en: 'Chief Executive Officer', ar: 'الرئيس التنفيذي' },
     photo: 'assets/images/team/2.avif',
   },
 ];
